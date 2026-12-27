@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "EthLib gossip subnet listed-topic bridge: computed attestation, blob and column subnets name listed gossip topics (formal)",
       "targets": "EthLib.Consensus.Preset EthLib.Consensus.Config EthLib.Base.Fork EthLib.Networking.Gossip.SubnetError EthLib.Consensus.ShuffleError EthLib.Networking.Gossip.SubnetID EthLib.Consensus.computeSubnetForAttestation EthLib.Consensus.GossipTopic",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6039-92f15d207156-5f215aaaf2b1.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52005362024",
-      "updatedAt": "2026-12-27T02:49:30.709Z",
+      "updatedAt": "2026-12-27T02:49:36.579Z",
       "commentId": 8080185234,
       "githubAuthorId": 280393744,
       "prCreatedAt": "2026-12-26T00:29:18Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T02:49:36.579Z"
     },
     {
       "id": "pr-6046-cd743a52bf89-28903fbcb9ad",
