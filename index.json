@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Each released builder payment in EthLib takes exactly one place, in order, in the recorded withdrawal lists or the waiting queue",
       "targets": "EthLib.Consensus.Preset EthLib.Consensus.Config EthLib.Consensus.SignatureChecks EthLib.Consensus.ForkedBeaconState EthLib.Consensus.Run EthLib.Base.Fork EthLib.Base.Fork.instLE EthLib.Base.Fork.glamsterdam",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6058-202f2418ab49-e403b00f8052.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52005362024",
-      "updatedAt": "2026-12-27T03:43:20.394Z",
+      "updatedAt": "2026-12-27T03:43:27.504Z",
       "commentId": 8082278773,
       "githubAuthorId": 208794750,
       "prCreatedAt": "2026-12-26T02:18:12Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T03:43:27.504Z"
     },
     {
       "id": "pr-5952-98bab83e77ae-b5f0df0d70f4",
