@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact EthLib signature-scheme fork frontier: BLS before PQ, leanXMSS from PQ, other scheme irrelevant",
       "targets": "EthLib.Consensus.SignatureChecks EthLib.Base.Fork EthLib.Cryptography.Bls.BLSPubkey EthLib.Cryptography.Xmss.XMSSPubkey EthLib.Consensus.Root EthLib.Base.Until EthLib.Base.Fork.pq EthLib.Cryptography.Bls.BLSSignature EthLib.Base.Since",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6037-7fa736375312-688a50d43687.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52005362024",
-      "updatedAt": "2026-12-27T02:12:53.876Z",
+      "updatedAt": "2026-12-27T02:12:59.909Z",
       "commentId": 8108350958,
       "githubAuthorId": 282216953,
       "prCreatedAt": "2026-12-26T00:16:22Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T02:12:59.909Z"
     },
     {
       "id": "pr-6029-92cab6861f17-33bcb359bec6",
