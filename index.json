@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "EthLib Snappy decodeChunks fuel exact frontier: monotone, stable past input length, one fuel per chunk sharp",
       "targets": "EthLib.Networking.Snappy.FrameError EthLib.Networking.Snappy.decodeChunks EthLib.Networking.Snappy.FrameError.headerTruncated",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6173-aef965f84ffa-cf017d423bc9.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52093343669",
-      "updatedAt": "2026-12-27T13:53:12.760Z",
+      "updatedAt": "2026-12-27T13:53:19.339Z",
       "commentId": 8095595800,
       "githubAuthorId": 280417158,
       "prCreatedAt": "2026-12-26T14:39:58Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T13:53:19.339Z"
     },
     {
       "id": "pr-6171-2eb0b6b25807-c123d88c41fe",
