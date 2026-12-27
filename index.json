@@ -21,13 +21,30 @@
       "impactReserve": "30",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-6029-92cab6861f17-33bcb359bec6",
+        "status": "provisional",
+        "budget": 30,
+        "band_points": 10,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-4508-62a7f7ff6e5b-bab912a9f124",
+            "points": "20",
+            "reason_excerpt": "The exact-size formula is substantively reused as the attained benchmark: the downstream proof extracts the dependency's first conjunct and passes it into the lower-bound argument comparing emitCopies with every admissible split. This is domain-specific mathematical reuse, not merely an import or citation. The downstream counting lower bound and structural attainment add distinct content, supporting an extension rather than artificial splitting or circular attribution. The duplicate upstream size theorem makes the dependency replaceable and limits the award; no additional discovery credit or b",
+            "reason_hash": "c6b9179298b921a79584b0cf6736695f936244ea1c139f1d4b41ba7327f08c48"
+          }
+        ],
+        "reason": "Award two bands, totaling 20 points from the existing 30-point attribution reserve. Return the remaining 10 points to the downstream contributor, leaving the upfront payout and fixed total budget unchanged. The evidence supports substantive reuse beyond routine infrastructure, but not unusually strong impact. No recursive allocation is made."
+      },
       "dependencies": [
         "pr-4508-62a7f7ff6e5b-bab912a9f124"
       ],
       "report": "reports/pr-6029-92cab6861f17-33bcb359bec6.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52005362024",
-      "updatedAt": "2026-12-27T02:23:27.437Z",
+      "updatedAt": "2026-12-27T02:23:34.606Z",
       "commentId": 8078310140,
       "githubAuthorId": 81772833,
       "prCreatedAt": "2026-12-25T22:37:00Z",
