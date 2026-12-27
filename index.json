@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Gloas fork upgrade availability exact count: SLOTS_PER_HISTORICAL_ROOT-1 bits set, fork slot residue never available, builder state starts empty",
       "targets": "EthLib.Consensus.Preset EthLib.Consensus.Config EthLib.Consensus.SignatureChecks EthLib.Consensus.BeaconState EthLib.Base.Fork.fusaka EthLib.Base.Fork.glamsterdam EthLib.Consensus.TransitionError EthLib.Consensus.upgradeToGloas",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6127-87a4bd68fc11-0bf57d44cc56.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52074510832",
-      "updatedAt": "2026-12-27T10:32:02.764Z",
+      "updatedAt": "2026-12-27T10:32:08.172Z",
       "commentId": 8090034861,
       "githubAuthorId": 280394871,
       "prCreatedAt": "2026-12-26T08:04:25Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T10:32:08.172Z"
     },
     {
       "id": "pr-6112-7a1709895036-96699bb0a5d9",
