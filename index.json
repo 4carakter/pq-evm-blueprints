@@ -14,17 +14,18 @@
       "verification": "verified",
       "title": "A beacon committee subscription request is gated by the entries it discards, and a bad sync seat is refused before expiry",
       "targets": "EthLib.Consensus.Preset EthLib.Consensus.Config EthLib.Consensus.BeaconApi.BeaconCommitteeSubscription EthLib.Networking.Gossip.SubnetID EthLib.Consensus.Slot EthLib.Consensus.BeaconApi.ErrorMessage",
-      "status": "submitted",
+      "status": "expired",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-5958-e391835ac358-9eee0d83a416.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/51989461960",
-      "updatedAt": "2026-12-27T00:11:45.092Z",
+      "updatedAt": "2026-12-27T00:11:51.549Z",
       "commentId": 8068152577,
       "githubAuthorId": 19184636,
       "prCreatedAt": "2026-12-25T14:00:06Z",
-      "needsResume": true
+      "failureKind": "state",
+      "needsResume": false
     },
     {
       "id": "pr-6012-47570175f369-55658cf81f95",
