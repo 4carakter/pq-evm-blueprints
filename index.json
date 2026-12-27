@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "PeerDAS partial-column cell-budget frontier: t recoverable rows cost exactly 64t to 63R+65t held cells, both sharp, 32 full columns recover none",
       "targets": "SetLike.coe Preorder.toLE PartialOrder.toPreorder CommSemiring.toSemiring Semifield.toCommSemiring Field.toSemifield Polynomial.natDegree SProd.sprod SetLike.instMembership Polynomial.eval Max.max EthLib.Consensus.Preset.NUMBER_OF_COLUMNS",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6096-053eb4c49104-abed8be36095.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52072001161",
-      "updatedAt": "2026-12-27T09:35:49.796Z",
+      "updatedAt": "2026-12-27T09:36:00.294Z",
       "commentId": 8086057172,
       "githubAuthorId": 280390409,
       "prCreatedAt": "2026-12-26T05:57:45Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T09:36:00.294Z"
     },
     {
       "id": "pr-6105-deaa9ea0511c-5ee74add068f",
