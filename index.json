@@ -1,6 +1,74 @@
 {
   "entries": [
     {
+      "id": "pr-5963-794e326e528f-76b444805737",
+      "contract": "0xa066dD0c424FEc9dA22B9309dBabd57228d5114c",
+      "chainId": 61999,
+      "repository": "MuncleUscles/pq-evm-blueprints",
+      "pr": 5963,
+      "head": "794e326e528f42ea7b875deb81072bf7e2046655",
+      "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+      "policy": "6504cc88f7cc8deded79537d689cf04199d62fd8b2262e92f6ae7ae0ff33160c",
+      "protocolCommit": "da044c0f7b80e61da5d03305fd5391083ab82a94",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "Ether never leaves the six system contracts on EthLib chains before Hegota (EIP-7002, 7251, 8282, 4788, 2935): the byte-level lock #5181 rejects all six",
+      "targets": "EthLib.Base.Address EthLib.Execution.Blocks.BlockChain EthLib.Base.Fork EthLib.Execution.Blocks.Block EthLib.Execution.Transactions.Transaction EthLib.Base.Fork.instLE EthLib.Base.Fork.dencun EthLib.Base.Fork.instLT EthLib.Base.Fork.hegota",
+      "status": "credited",
+      "points": "380",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "8229",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "8229",
+        "problem": "pq-evm-blueprints",
+        "returned_points": "1189",
+        "total_award_budgets": "581475",
+        "total_awarded": "580375",
+        "total_impact_points": "9097",
+        "total_initial_points": "571278",
+        "total_note_points": "12000",
+        "total_reserved_points": "1100",
+        "total_returned_points": "109873",
+        "transferable": false
+      },
+      "awardBudget": "475",
+      "initialPaid": "380",
+      "impactReserve": "95",
+      "reserveReturned": "0",
+      "reserveSettled": false,
+      "impact": {
+        "downstream": "pr-5963-794e326e528f-76b444805737",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-5181-b0948da75ab3-fc1a5f351c6d",
+            "points": "62",
+            "reason_excerpt": "Substantive reuse beyond routine infrastructure: the downstream proof directly uses 33 declarations, including balance-preservation and state-transition helpers, and adapts the dependency's frame-run induction and nine lifting lemmas to opcode-position premises. This supplies the preservation argument across messages, transactions, system calls and chains; replacing it would require reconstructing that argument, not merely substituting a standard lemma. The downstream contribution adds the opcode-position invariant and six-contract applications, so the dependency is foundational but does not a",
+            "reason_hash": "f9f432e20c7af276d74b077fbb150b721e782d78308f34dca294cde5cb7e035f"
+          }
+        ],
+        "reason": "Award two bands, totaling 62 points from the existing 95-point attribution reserve. Verified proof-body use is supported by concrete mathematical reuse, rather than citations or imports alone. The evidence does not establish artificial splitting, circular attribution or duplicate allocation. No separate award is made for unlisted artifacts or merely related results. The remaining 33 points return to the downstream contributor; the upfront payment remains unchanged, and no additional points or recursive awards are created."
+      },
+      "dependencies": [
+        "pr-5181-b0948da75ab3-fc1a5f351c6d"
+      ],
+      "report": "reports/pr-5963-794e326e528f-76b444805737.json",
+      "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52093343669",
+      "updatedAt": "2026-12-27T12:35:26.593Z",
+      "commentId": 8119590037,
+      "githubAuthorId": 348353396,
+      "prCreatedAt": "2026-12-25T14:07:20Z",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T12:28:31.357Z"
+    },
+    {
       "id": "pr-6138-4339e81f1d66-86c8d46e454b",
       "contract": "0xa066dD0c424FEc9dA22B9309dBabd57228d5114c",
       "chainId": 61999,
@@ -83,74 +151,6 @@
       "githubAuthorId": 283516480,
       "prCreatedAt": "2026-12-26T12:26:59Z",
       "needsResume": true
-    },
-    {
-      "id": "pr-5963-794e326e528f-76b444805737",
-      "contract": "0xa066dD0c424FEc9dA22B9309dBabd57228d5114c",
-      "chainId": 61999,
-      "repository": "MuncleUscles/pq-evm-blueprints",
-      "pr": 5963,
-      "head": "794e326e528f42ea7b875deb81072bf7e2046655",
-      "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
-      "policy": "6504cc88f7cc8deded79537d689cf04199d62fd8b2262e92f6ae7ae0ff33160c",
-      "protocolCommit": "da044c0f7b80e61da5d03305fd5391083ab82a94",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "Ether never leaves the six system contracts on EthLib chains before Hegota (EIP-7002, 7251, 8282, 4788, 2935): the byte-level lock #5181 rejects all six",
-      "targets": "EthLib.Base.Address EthLib.Execution.Blocks.BlockChain EthLib.Base.Fork EthLib.Execution.Blocks.Block EthLib.Execution.Transactions.Transaction EthLib.Base.Fork.instLE EthLib.Base.Fork.dencun EthLib.Base.Fork.instLT EthLib.Base.Fork.hegota",
-      "status": "credited",
-      "points": "380",
-      "walletTotalPoints": {
-        "impact_points": "0",
-        "initial_points": "8229",
-        "mode": "contribution points on this Intelligent Contract",
-        "note_points": "0",
-        "points": "8229",
-        "problem": "pq-evm-blueprints",
-        "returned_points": "1189",
-        "total_award_budgets": "581475",
-        "total_awarded": "580375",
-        "total_impact_points": "9097",
-        "total_initial_points": "571278",
-        "total_note_points": "12000",
-        "total_reserved_points": "1100",
-        "total_returned_points": "109873",
-        "transferable": false
-      },
-      "awardBudget": "475",
-      "initialPaid": "380",
-      "impactReserve": "95",
-      "reserveReturned": "0",
-      "reserveSettled": false,
-      "impact": {
-        "downstream": "pr-5963-794e326e528f-76b444805737",
-        "status": "provisional",
-        "budget": 95,
-        "band_points": 31,
-        "paid_points": "0",
-        "returned_points": "0",
-        "allocations": [
-          {
-            "band": 2,
-            "id": "pr-5181-b0948da75ab3-fc1a5f351c6d",
-            "points": "62",
-            "reason_excerpt": "Substantive reuse beyond routine infrastructure: the downstream proof directly uses 33 declarations, including balance-preservation and state-transition helpers, and adapts the dependency's frame-run induction and nine lifting lemmas to opcode-position premises. This supplies the preservation argument across messages, transactions, system calls and chains; replacing it would require reconstructing that argument, not merely substituting a standard lemma. The downstream contribution adds the opcode-position invariant and six-contract applications, so the dependency is foundational but does not a",
-            "reason_hash": "f9f432e20c7af276d74b077fbb150b721e782d78308f34dca294cde5cb7e035f"
-          }
-        ],
-        "reason": "Award two bands, totaling 62 points from the existing 95-point attribution reserve. Verified proof-body use is supported by concrete mathematical reuse, rather than citations or imports alone. The evidence does not establish artificial splitting, circular attribution or duplicate allocation. No separate award is made for unlisted artifacts or merely related results. The remaining 33 points return to the downstream contributor; the upfront payment remains unchanged, and no additional points or recursive awards are created."
-      },
-      "dependencies": [
-        "pr-5181-b0948da75ab3-fc1a5f351c6d"
-      ],
-      "report": "reports/pr-5963-794e326e528f-76b444805737.json",
-      "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52093343669",
-      "updatedAt": "2026-12-27T12:31:22.422Z",
-      "commentId": 8119590037,
-      "githubAuthorId": 348353396,
-      "prCreatedAt": "2026-12-25T14:07:20Z",
-      "needsResume": true,
-      "decidedAt": "2026-12-27T12:28:31.357Z"
     },
     {
       "id": "pr-6153-60a1c84f402a-f2c0dbc7fd2e",
