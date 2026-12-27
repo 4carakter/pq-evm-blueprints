@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Light-client supermajority dichotomy: gossip strict two-thirds vs ranking threshold exact (formal)",
       "targets": "EthLib.Consensus.Preset EthLib.Base.Fork EthLib.Consensus.LightClientUpdate EthLib.Consensus.SyncAggregate.hasSupermajority EthLib.Consensus.LightClientUpdate.syncAggregate EthLib.Consensus.Preset.SYNC_COMMITTEE_SIZE",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6083-c4bd731a91a0-d31f7fcab6d7.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52034853005",
-      "updatedAt": "2026-12-27T05:20:51.822Z",
+      "updatedAt": "2026-12-27T05:20:57.758Z",
       "commentId": 8084859201,
       "githubAuthorId": 283519378,
       "prCreatedAt": "2026-12-26T04:47:01Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T05:20:57.758Z"
     },
     {
       "id": "pr-6074-9285e58bdf25-b3e8db965584",
