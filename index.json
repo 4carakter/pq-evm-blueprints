@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact splice law of the EthLib EIP-8037 StateGasMeter: sequential charges and refills are one charge or refill of the sum (formal)",
       "targets": "EthLib.Execution.Evm.StateGasMeter EthLib.Execution.Evm.EvmError EthLib.Execution.Evm.StateGasMeter.chargeState EthLib.Execution.Evm.StateGasMeter.charge EthLib.Execution.Evm.StateGasMeter.refill lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6115-4354d075e7d2-0496b560106d.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52072001161",
-      "updatedAt": "2026-12-27T07:50:33.112Z",
+      "updatedAt": "2026-12-27T07:50:39.211Z",
       "commentId": 8087159037,
       "githubAuthorId": 280398212,
       "prCreatedAt": "2026-12-26T07:01:14Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T07:50:39.211Z"
     },
     {
       "id": "pr-6091-6716fcf24fe2-510132b7b268",
