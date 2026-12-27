@@ -21,13 +21,30 @@
       "impactReserve": "95",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-5963-794e326e528f-76b444805737",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-5181-b0948da75ab3-fc1a5f351c6d",
+            "points": "62",
+            "reason_excerpt": "Substantive reuse beyond routine infrastructure: the downstream proof directly uses 33 declarations, including balance-preservation and state-transition helpers, and adapts the dependency's frame-run induction and nine lifting lemmas to opcode-position premises. This supplies the preservation argument across messages, transactions, system calls and chains; replacing it would require reconstructing that argument, not merely substituting a standard lemma. The downstream contribution adds the opcode-position invariant and six-contract applications, so the dependency is foundational but does not a",
+            "reason_hash": "f9f432e20c7af276d74b077fbb150b721e782d78308f34dca294cde5cb7e035f"
+          }
+        ],
+        "reason": "Award two bands, totaling 62 points from the existing 95-point attribution reserve. Verified proof-body use is supported by concrete mathematical reuse, rather than citations or imports alone. The evidence does not establish artificial splitting, circular attribution or duplicate allocation. No separate award is made for unlisted artifacts or merely related results. The remaining 33 points return to the downstream contributor; the upfront payment remains unchanged, and no additional points or recursive awards are created."
+      },
       "dependencies": [
         "pr-5181-b0948da75ab3-fc1a5f351c6d"
       ],
       "report": "reports/pr-5963-794e326e528f-76b444805737.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52093343669",
-      "updatedAt": "2026-12-27T12:31:06.643Z",
+      "updatedAt": "2026-12-27T12:31:13.373Z",
       "commentId": 8119590037,
       "githubAuthorId": 348353396,
       "prCreatedAt": "2026-12-25T14:07:20Z",
