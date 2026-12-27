@@ -1,0 +1,88 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "Once your exit request is in the queue nobody can delete, change or overtake it: a block known in advance takes it, on the deployed EIP-7002 and EIP-7251 code",
+  "claim": "Over pinned EthLib ffee2219818fbdc0d74e95989ac0fa97f3c796eb, ExitServed.result proves the following. From Pectra the owner of a validator can order its exit on chain (EIP-7002), or the move of its stake into another validator (EIP-7251). The order waits in the queue of a system contract, and each block takes at most 16 exits and at most 2 moves. Take a request that waits with some number of others in front of it, and any run of EthLib blocks from Pectra until before Hegota, with any transactions, callers and calldata. Divide the number in front by the most that a block takes: the quotient tells which block takes the request. The theorem says that this block has the request in its list of requests, byte for byte as it was stored, and right after the ones in front of it. So nobody can remove it, change it, put another one before it, or make it wait longer. The only way out is a named event in that block or an earlier one: a frame of a transaction calls the contract as the system address, a counter of the queue passes its range, or a frame outputs another code with the Keccak-256 hash of this code.",
+  "novelty": "EthLib proves what one call that adds a request does, and what the system call at the end of a block takes from the queue it finds. Nothing there says that the queue at the end of a block still has the request that was there at its start. That needs every path of the deployed code, for every input, through nested calls, reverts, creations and both gas meters, over all transactions of a block and over blocks. Here a reader walks the bytecode and shows that a call by anybody but the system address can write only the count, the next tail and the words of the record at the tail, so the head and all records in front of the tail stay. The branch for the system address is closed, since the caller is another one. This is then joined with the system call of the block, which moves the request up or takes it, and an induction over the chain gives the number of the block.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/922",
+      "relationship": "Closed without credit: the queue serves in order over a list of system calls in a row, with safe additions between them as given. It names the transactions, fees and blocks as out of scope. Here the real transactions of real blocks run between the system calls, and that they cannot touch the request is proved from the code."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/5892",
+      "relationship": "Merged, by the same author: the withdrawal requests of an accepted beacon block are the first 16 records of the queue as it is after the transactions. It is about one block, and does not say that a record that waited before the block is still there, or when its turn comes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/5876",
+      "relationship": "Merged, by the same author: a full exit request in an accepted block starts the exit of the validator. It starts where the result here ends: it takes as given that the request is in a block."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/1328",
+      "relationship": "Closed: exact effects of one dequeue of 16 and 2 requests on the indices and the excess. It says nothing about calls of users between two dequeues, nor about a run of blocks."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/5236",
+      "relationship": "Closed: the path that adds a request keeps the bound on the counters. It assumes that this path runs, from a state with room, and does not follow the records of others or the rest of the code."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/5963",
+      "relationship": "Open: ether never leaves the system contracts, since their code has no opcode that sends it. It is about the balance of the contracts, not about their storage or the requests in it."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/ffee2219818fbdc0d74e95989ac0fa97f3c796eb/EthLib/Execution/Proofs/Blocks/SystemCall/RequestQueue.lean",
+      "relationship": "Defines the queue and proves the effect of the system call on the storage it finds. This result uses that theorem for the call at the end of a block, and proves what it leaves open: which storage the call finds after the transactions."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/ffee2219818fbdc0d74e95989ac0fa97f3c796eb/EthLib/Execution/Proofs/Blocks/StorageInvariant.lean",
+      "relationship": "Carries an invariant of the storage of a contract over blocks once each call keeps it, whoever calls. The system address does change the head and may reset the queue, so the property here is no such invariant. This result reuses its lemmas on other accounts."
+    }
+  ],
+  "research_direction": "Proves on the deployed code of EIP-7002 and EIP-7251 that a waiting request is taken, unchanged and in order, by a block known in advance.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "priority_evidence": "Searched the open, merged and closed track pull requests on 2026-12-27 for withdrawal request, 7002, 7251, exit request, consolidation request, request queue, dequeue, FIFO, position, censor and drain. The nearest ones are listed as prior art. They treat one call, one block or a list of system calls. None follows a request through the transactions of a run of blocks.",
+        "reference": "https://github.com/ethereum/EthLib/blob/ffee2219818fbdc0d74e95989ac0fa97f3c796eb/SOUNDNESS.md#L3448",
+        "title": "EthLib SOUNDNESS.md, the system contracts",
+        "authors": [
+          "ethereum/EthLib contributors"
+        ],
+        "relationship": "States that the modules for withdrawal and consolidation requests prove the effects of their deployed bytecode. Those are effects of single calls, and no statement there follows a request from one block to the next."
+      },
+      {
+        "priority_evidence": "Searched the open, merged and closed track pull requests on 2026-12-27 for withdrawal request, 7002, 7251, exit request, consolidation request, request queue, dequeue, FIFO, position, censor and drain. The nearest ones are listed as prior art. They treat one call, one block or a list of system calls. None follows a request through the transactions of a run of blocks.",
+        "reference": "https://eips.ethereum.org/EIPS/eip-7002",
+        "title": "EIP-7002: Execution layer triggerable withdrawals",
+        "authors": [
+          "EIP-7002 authors"
+        ],
+        "relationship": "Defines the contract, its queue and the call at the end of a block that takes at most 16 requests from the head. It describes a queue in order, without a proof for the bytecode."
+      },
+      {
+        "priority_evidence": "Searched the open, merged and closed track pull requests on 2026-12-27 for withdrawal request, 7002, 7251, exit request, consolidation request, request queue, dequeue, FIFO, position, censor and drain. The nearest ones are listed as prior art. They treat one call, one block or a list of system calls. None follows a request through the transactions of a run of blocks.",
+        "reference": "https://eips.ethereum.org/EIPS/eip-7251",
+        "title": "EIP-7251: Increase the MAX_EFFECTIVE_BALANCE",
+        "authors": [
+          "EIP-7251 authors"
+        ],
+        "relationship": "Defines the consolidation contract, with the same queue and at most 2 requests per block."
+      }
+    ],
+    "discovery_basis": "Searched the open, merged and closed track pull requests on 2026-12-27 for withdrawal request, 7002, 7251, exit request, consolidation request, request queue, dequeue, FIFO, position, censor and drain. The nearest ones are listed as prior art. They treat one call, one block or a list of system calls. None follows a request through the transactions of a run of blocks."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-an-exit-request-cannot-be-dropped-or-overtaken.json",
+    "reproduce": "Run pnp check research/submissions/ethlib-an-exit-request-cannot-be-dropped-or-overtaken.json --lean at the declared track pin."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC5Dcc18f5b320CBc9873c01Ba3df2876690D002C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Submitted by JspIIV; compiled with Lean 4.36.0, axioms checked."
+  },
+  "limitations": "The request must be in the queue; how it gets there and what the fee is are not part of this result. The run must have enough blocks. That a block takes the request does not mean that the beacon chain acts on it: it still ignores a request that fails its own checks, such as a wrong source address. The three named events are alternatives and are not excluded: a transaction from the system address, whose key nobody is known to have, a counter past its range, which no chain can reach by paid requests, and a clash of Keccak-256 in a frame. It also assumes that no code of at most 23 bytes has the hash of the code. That the account has the deployed code before the blocks is a premise. The blocks are those of EthLib, from Pectra until before Hegota, and nothing is said about whether new blocks are made. The builder contracts of Glamsterdam are not covered."
+}
