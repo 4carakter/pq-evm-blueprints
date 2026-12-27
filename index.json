@@ -14,17 +14,18 @@
       "verification": "verified",
       "title": "EIP-7928: when a shared budget for calldata floors keeps simulated block positions within 32 bits",
       "targets": "EthLib.Execution.Rpc.ChainView EthLib.Execution.Rpc.SimulatePayload EthLib.Execution.Rpc.BlockParam EthLib.Execution.Rpc.SimulateChoices EthLib.Execution.Rpc.SimulatedBlock EthLib.Serialization.JsonRpc.RpcError",
-      "status": "provisional",
+      "status": "expired",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6195-abd551734afd-0684e99ee1d2.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52093343669",
-      "updatedAt": "2026-12-27T15:01:22.340Z",
+      "updatedAt": "2026-12-27T15:01:29.197Z",
       "commentId": 8097157456,
       "githubAuthorId": 94739453,
       "prCreatedAt": "2026-12-26T15:56:25Z",
-      "needsResume": true
+      "failureKind": "state",
+      "needsResume": false
     },
     {
       "id": "pr-6186-f53386eafa90-c44b1b4ca122",
