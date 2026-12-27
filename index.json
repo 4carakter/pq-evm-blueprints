@@ -14,17 +14,20 @@
       "verification": "verified",
       "title": "Replaying an honest fork-choice validator's votes gives an EIP-3076 record exact for fresh signing duties",
       "targets": "EthLib.Consensus.Preset EthLib.Base.Fork EthLib.Consensus.Config EthLib.Consensus.SignatureChecks EthLib.Consensus.BlockSources EthLib.Consensus.BeaconState EthLib.Consensus.BeaconBlock EthLib.Consensus.Models.Network.Assignment",
-      "status": "verifying",
+      "status": "rejected",
+      "reason": "one active contribution per GitHub account; finish or expire the existing claim",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6121-da54b382296a-40cb05cd5d5a.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52072001161",
-      "updatedAt": "2026-12-27T09:12:36.934Z",
+      "updatedAt": "2026-12-27T09:12:42.240Z",
       "commentId": 8087977923,
       "githubAuthorId": 94739453,
       "prCreatedAt": "2026-12-26T07:48:39Z",
-      "needsResume": true
+      "failureKind": "state",
+      "needsResume": false,
+      "decidedAt": "2026-12-27T09:12:42.240Z"
     },
     {
       "id": "pr-6105-deaa9ea0511c-5ee74add068f",
