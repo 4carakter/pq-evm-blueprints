@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "EthLib Altair attester-flag replay frontier: a successful addAttesterFlags step is an exact fixed point and adds no second proposer numerator (formal)",
       "targets": "EthLib.Consensus.Preset EthLib.Base.Fork EthLib.Consensus.BeaconState EthLib.Consensus.Gwei EthLib.Consensus.EpochParticipation EthLib.Consensus.ValidatorIndex EthLib.Consensus.TransitionError EthLib.Consensus.addAttesterFlags",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6198-2276e6095052-4d0d8f1d550b.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52105849055",
-      "updatedAt": "2026-12-27T15:41:50.100Z",
+      "updatedAt": "2026-12-27T15:41:56.268Z",
       "commentId": 8121806565,
       "githubAuthorId": 280343310,
       "prCreatedAt": "2026-12-26T16:19:37Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T15:41:56.268Z"
     },
     {
       "id": "pr-6191-106250db3233-49a2276a7058",
