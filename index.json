@@ -21,13 +21,30 @@
       "impactReserve": "95",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-6162-21b8156af26d-5c99433b7963",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-4893-2e6fdd996851-430f18ee39b9",
+            "points": "62",
+            "reason_excerpt": "Substantive reuse beyond routine infrastructure: the downstream proof uses the earlier account invariant and its safe_processTransaction, safe_systemCall, stepRules_safe and stepRules_nopend lemmas to preserve the account through non-frame execution and block processing. These components supply a substantial foundation for the chain-level extension; replacing them would require reconstructing account-preservation arguments, not merely substituting a standard utility. The downstream result separately develops the claim-gated approval-context argument and joint induction, so the evidence support",
+            "reason_hash": "a11095580f11d02e559ce54f598edb382596fa0e3f8de7b1c324801172f72107"
+          }
+        ],
+        "reason": "Award two bands, totaling 62 points, from the existing 95-point attribution reserve. Verified proof-body use is supported by concrete descriptions of the reused invariant and execution lemmas, not merely a citation or import. The evidence does not justify a third band. The remaining 33 points return to the downstream contributor; the existing 380-point upfront payout and fixed 475-point total budget remain unchanged, with no recursive propagation."
+      },
       "dependencies": [
         "pr-4893-2e6fdd996851-430f18ee39b9"
       ],
       "report": "reports/pr-6162-21b8156af26d-5c99433b7963.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52093343669",
-      "updatedAt": "2026-12-27T13:10:04.927Z",
+      "updatedAt": "2026-12-27T13:10:12.498Z",
       "commentId": 8117776044,
       "githubAuthorId": 81772833,
       "prCreatedAt": "2026-12-26T13:41:15Z",
