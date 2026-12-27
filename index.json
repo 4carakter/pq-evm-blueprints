@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "EthLib forkchoice equivocator composition exact frontier: two slashings, replay, order",
       "targets": "EthLib.Consensus.Preset EthLib.Base.Fork EthLib.Consensus.Store EthLib.Consensus.AttesterSlashing EthLib.Consensus.ValidatorIndex EthLib.Consensus.Store.equivocatingIndices EthLib.Consensus.Store.addEquivocators",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6167-b7d677500283-495222d32392.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52093343669",
-      "updatedAt": "2026-12-27T13:32:54.763Z",
+      "updatedAt": "2026-12-27T13:33:02.043Z",
       "commentId": 8094772378,
       "githubAuthorId": 280566932,
       "prCreatedAt": "2026-12-26T13:57:58Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T13:33:02.043Z"
     },
     {
       "id": "pr-6166-40fdb182ed2e-bae53feb94e2",
