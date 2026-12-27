@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact EthLib parent-block-full frontier from Gloas: full iff latest block hash is the latest bid block hash (formal)",
       "targets": "EthLib.Consensus.Preset EthLib.Base.Fork EthLib.Consensus.BeaconState EthLib.Base.Fork.instLE EthLib.Base.Fork.glamsterdam EthLib.Consensus.isParentBlockFull EthLib.Base.Hash32 EthLib.Consensus.BeaconState.latestBlockHash",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6185-e28d82368d3e-acb8fa591ab3.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52093343669",
-      "updatedAt": "2026-12-27T14:38:13.448Z",
+      "updatedAt": "2026-12-27T14:38:20.009Z",
       "commentId": 8120188635,
       "githubAuthorId": 280389953,
       "prCreatedAt": "2026-12-26T15:17:31Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T14:38:20.009Z"
     },
     {
       "id": "pr-6177-ff04ed4abb98-ba17b41db733",
