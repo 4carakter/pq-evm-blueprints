@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "EthLib slasher exact: slashable iff double vote or surround either way, lone vote safe (EthLib@e01e5968)",
       "targets": "EthLib.Consensus.AttestationData EthLib.Consensus.Root EthLib.Consensus.Slasher.slashableWithRecorded EthLib.Consensus.Epoch EthLib.Consensus.Checkpoint.epoch EthLib.Consensus.AttestationData.target EthLib.Consensus.AttestationData.source",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6081-dcc4daeb1d0e-dd4ef5450e96.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52034853005",
-      "updatedAt": "2026-12-27T05:08:28.668Z",
+      "updatedAt": "2026-12-27T05:08:34.786Z",
       "commentId": 8084644325,
       "githubAuthorId": 283515511,
       "prCreatedAt": "2026-12-26T04:34:14Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T05:08:34.786Z"
     },
     {
       "id": "pr-6079-b3caec00bbf2-11f31db36af4",
