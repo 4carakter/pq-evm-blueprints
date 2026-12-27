@@ -14,17 +14,18 @@
       "verification": "verified",
       "title": "Glamsterdam execution liveness and BAL frontier: permanent deadlock at gasLimit <= 11989, inductive next-block existence above the BAL floor",
       "targets": "EthLib.Execution.State.State EthLib.Execution.State.State.HasCodes EthLib.Execution.State.State.NoncesFit EthLib.Base.Address EthLib.Execution.Blocks.BEACON_ROOTS_ADDRESS EthLib.Execution.Blocks.BeaconRoots.CODE",
-      "status": "provisional",
+      "status": "expired",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6230-d2166a925570-1a592caf5672.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52167839341",
-      "updatedAt": "2026-12-27T21:48:13.006Z",
+      "updatedAt": "2026-12-27T21:48:19.148Z",
       "commentId": 8102165044,
       "githubAuthorId": 10135872,
       "prCreatedAt": "2026-12-26T20:07:38Z",
-      "needsResume": true
+      "failureKind": "state",
+      "needsResume": false
     },
     {
       "id": "pr-6149-9d6a40db9406-8ab7b8a9b9b0",
