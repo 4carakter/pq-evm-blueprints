@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "EthLib Forked exact: get? absent iff fork differs, bid hashes absent iff pre-Gloas (EthLib@e01e5968)",
       "targets": "EthLib.Base.Fork EthLib.Consensus.Forked EthLib.Consensus.Forked.fork EthLib.Consensus.Preset EthLib.Consensus.ForkedBeaconBlock EthLib.Base.Hash32 EthLib.Consensus.ForkedBeaconBlock.bidParentBlockHash EthLib.Base.Fork.instLT",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6064-fcb4eca5fd52-24df15a0a1e0.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52016533005",
-      "updatedAt": "2026-12-27T04:26:54.081Z",
+      "updatedAt": "2026-12-27T04:27:00.291Z",
       "commentId": 8083301759,
       "githubAuthorId": 283515511,
       "prCreatedAt": "2026-12-26T03:15:47Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T04:27:00.291Z"
     },
     {
       "id": "pr-6063-592a50b845ba-8774e8e8c919",
