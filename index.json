@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact field capacity of a valid EthLib transaction from Fusaka / Glamsterdam: 670 / 2,144 authorizations, 6,981 / 4,010 addresses, 8,817 / 4,140 keys, attained",
       "targets": "EthLib.Base.Fork GE.ge EthLib.Base.Fork.instLE EthLib.Base.Fork.fusaka EthLib.Base.Fork.instLT EthLib.Base.Fork.glamsterdam EthLib.Base.Address EthLib.Execution.Transactions.Transaction EthLib.Execution.Transactions.TransactionError",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6030-23a2a5199b8b-84ad373b336e.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52005362024",
-      "updatedAt": "2026-12-27T03:20:10.319Z",
+      "updatedAt": "2026-12-27T03:20:16.711Z",
       "commentId": 8109841081,
       "githubAuthorId": 81772833,
       "prCreatedAt": "2026-12-25T22:42:48Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T03:20:16.711Z"
     },
     {
       "id": "pr-5951-48c7ce7acb2b-38d7906b0296",
