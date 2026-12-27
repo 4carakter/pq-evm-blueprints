@@ -14,17 +14,18 @@
       "verification": "verified",
       "title": "EthLib: exact joint random-oracle law for Heze and PQ-cut payload majorities",
       "targets": "EthLib.Consensus.ValidatorIndex EthLib.Consensus.Gwei EthLib.Base.Bytes32 OracleSpec.QueryCache OracleSpec.ofFn EthLib.Consensus.Preset.MAX_EFFECTIVE_BALANCE_ELECTRA EthLib.Consensus.Preset.mainnet OracleSpec.QueryCache.toFn",
-      "status": "provisional",
+      "status": "expired",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6069-4adae1568971-82aa5dd99b4e.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52031874329",
-      "updatedAt": "2026-12-27T04:57:40.992Z",
+      "updatedAt": "2026-12-27T04:57:50.361Z",
       "commentId": 8083766363,
       "githubAuthorId": 94739453,
       "prCreatedAt": "2026-12-26T03:43:24Z",
-      "needsResume": true
+      "failureKind": "state",
+      "needsResume": false
     },
     {
       "id": "pr-6081-dcc4daeb1d0e-dd4ef5450e96",
