@@ -21,13 +21,30 @@
       "impactReserve": "65",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-6143-8b1d97bfc545-e9aa4010556c",
+        "status": "provisional",
+        "budget": 65,
+        "band_points": 21,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-5776-d4cead9743c9-541ff5c8d596",
+            "points": "42",
+            "reason_excerpt": "Substantive reuse beyond routine infrastructure. The eligible excerpt establishes that within a message, 'A's balance does not fall, A's code hash is unchanged, and the stored code under it is still C.' Independently verified proof-body use applies this result to frame calls, preserving the balance and code facts needed across frames and supporting the downstream approval argument. Replacing it would require reproving the message-level preservation result, not merely substituting a routine utility. The downstream approval-context invariant and frame-loop induction add distinct mathematical wor",
+            "reason_hash": "f418293d9f92d71f29e49ed280efa4afacb15fd49af064fa8750c525cfc7a753"
+          }
+        ],
+        "reason": "Award two bands totaling 42 points from the existing 65-point reserve; the remaining 23 points return to the downstream contributor. The upfront payout remains unchanged, with no new points or recursive propagation. The award rests on concrete mathematical reuse, not citations, imports, identities, or prospective chain-level applications. The supplied evidence shows a directed dependency between distinct message-level and frame-transaction results, with no demonstrated circular attribution or duplication."
+      },
       "dependencies": [
         "pr-5776-d4cead9743c9-541ff5c8d596"
       ],
       "report": "reports/pr-6143-8b1d97bfc545-e9aa4010556c.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52077029887",
-      "updatedAt": "2026-12-27T11:59:44.836Z",
+      "updatedAt": "2026-12-27T11:59:51.098Z",
       "commentId": 8117648136,
       "githubAuthorId": 81772833,
       "prCreatedAt": "2026-12-26T10:35:01Z",
