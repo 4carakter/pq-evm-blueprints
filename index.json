@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "EthLib Engine defect: testing_buildBlockV1 returns an empty blobsBundle for a block carrying blob versioned hashes",
       "targets": "EthLib.Base.Fork EthLib.Engine.BuiltPayload EthLib.Engine.ExecutionPayload EthLib.Engine.payloadOfBlock EthLib.Engine.BuiltPayload.block EthLib.Cryptography.Kzg.VersionedHash EthLib.Execution.Blocks.Block.blobVersionedHashes",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6222-a08be85bacb9-9dd7df259a33.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52105849055",
-      "updatedAt": "2026-12-27T16:55:19.263Z",
+      "updatedAt": "2026-12-27T16:55:24.914Z",
       "commentId": 8101071959,
       "githubAuthorId": 211718400,
       "prCreatedAt": "2026-12-26T19:11:02Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T16:55:24.914Z"
     },
     {
       "id": "pr-6204-e7e42c57cbb9-e598bf8b362e",
