@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Inactivity-leak justification and finalization via included votes across Altair through PQ, from end-of-run or start-of-run voter stake (SOUNDNESS.md L5941)",
       "targets": "EthLib.Consensus.Preset EthLib.Base.Fork EthLib.Consensus.Config EthLib.Consensus.SignatureChecks EthLib.Base.Fork.instLE EthLib.Base.Fork.altair EthLib.Consensus.Preset.MIN_SEED_LOOKAHEAD",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6212-cabba83fc77a-ba33683ad991.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52159938968",
-      "updatedAt": "2026-12-27T20:22:03.067Z",
+      "updatedAt": "2026-12-27T20:22:12.094Z",
       "commentId": 8127799785,
       "githubAuthorId": 30737582,
       "prCreatedAt": "2026-12-26T17:54:54Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T20:22:12.094Z"
     },
     {
       "id": "pr-6217-e4876ef3d92b-b4afa69a7059",
