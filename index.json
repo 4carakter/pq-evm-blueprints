@@ -14,7 +14,7 @@
       "verification": "verified",
       "title": "From Hegota, a contract with no APPROVE, CALL, CREATE or SELFDESTRUCT byte is never the sender or payer of a frame transaction and keeps its ether",
       "targets": "EthLib.Base.Fork EthLib.Base.Fork.instLE EthLib.Base.Fork.hegota EthLib.Base.Address EthLib.Execution.Evm.BlockEnvironment EthLib.Execution.Transactions.FrameValidation EthLib.Execution.Evm.FrameTxEnv EthLib.Execution.Transactions.FrameFees",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -22,7 +22,7 @@
       ],
       "report": "reports/pr-6143-8b1d97bfc545-e9aa4010556c.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52077029887",
-      "updatedAt": "2026-12-27T11:45:26.303Z",
+      "updatedAt": "2026-12-27T11:45:33.415Z",
       "commentId": 8117648136,
       "githubAuthorId": 81772833,
       "prCreatedAt": "2026-12-26T10:35:01Z",
