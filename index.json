@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "EthLib validateHeader exactly invariant in child blobGasUsed from Dencun, value binds next excess (EthLib@e01e5968)",
       "targets": "EthLib.Base.Fork EthLib.Base.Fork.instLE EthLib.Base.Fork.dencun EthLib.Base.Fork.london EthLib.Execution.Blocks.Header EthLib.Base.Since EthLib.Base.BlobSchedule EthLib.Execution.Blocks.BlockError EthLib.Execution.Blocks.validateHeader",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6046-cd743a52bf89-28903fbcb9ad.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52005362024",
-      "updatedAt": "2026-12-27T03:00:26.004Z",
+      "updatedAt": "2026-12-27T03:00:33.212Z",
       "commentId": 8081277049,
       "githubAuthorId": 335178093,
       "prCreatedAt": "2026-12-26T01:23:50Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T03:00:33.212Z"
     },
     {
       "id": "pr-6024-cc16dc5222ba-20a625e35e89",
