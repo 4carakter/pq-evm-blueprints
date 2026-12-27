@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "WETH survives a bank run: if every holder withdraws at once, each withdrawal succeeds and each holder is paid in full, on the deployed code",
+  "claim": "Over pinned EthLib ffee2219818fbdc0d74e95989ac0fa97f3c796eb, WethPays.result proves the following. WETH promises that one token can be turned back into one ether at any time. Take the 3124 bytes that mainnet serves as the code of WETH, and any account that holds them, in any state in which its ether covers the balances of the holders. Let holders without code queue up to withdraw, as many as they like and in any order. The same holder may come back more than once, as long as it asks in total for no more than its balance. Then EthLib runs the withdrawals one after the other, each from the state that the last one left, and every one of them succeeds, with 100,000 gas each. At the end each holder has exactly the ether it asked for on top of what it had, and exactly that much less WETH. Holders that stayed out keep their account and their WETH, and the ether that is left still covers every balance. This holds at every fork from the Merge to the last one before Glamsterdam.",
+  "novelty": "EthLib verifies the bytecode of system contracts, and has rules for a call that sends ether, but no result there runs a contract of users that pays somebody. Our two earlier results on WETH are safety: the ether is there, and nobody else can take your balance. They leave open that the contract could refuse to pay, by a failed check, a lack of gas or a failed send, and a contract that refuses every withdrawal would meet both. This is the missing half, liveness. The proof runs the 180 instructions of the withdrawal on the real bytes, among them the read and the write of the balance, the call that sends the ether and the log. It then shows that the call to an account without code cannot fail, and that each withdrawal leaves the state fit for the next one. An induction over the queue gives the whole bank run.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/6351",
+      "relationship": "Open, by the same author: over any run of blocks the ether of the WETH contract covers the balances. That is the premise on the ether here, in the same form. It does not say that a withdrawal succeeds: a contract that never pays would satisfy it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/6357",
+      "relationship": "Open, by the same author: nobody can lower the WETH balance of a holder that approved nobody. It is about what others cannot do. It says nothing about whether the holder can turn the balance back into ether."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/5181",
+      "relationship": "Merged: ether sent to a contract whose code has no opcode that sends ether is locked forever. It proves that a contract never pays. Here a contract with such an opcode is proved to pay each time it is asked."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/5584",
+      "relationship": "Merged: the deployed leanXMSS verifier returns the result of verify on each valid call. It is a full run of a contract without storage, ether or calls. Here the run writes storage and sends ether, and runs follow each other."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/ffee2219818fbdc0d74e95989ac0fa97f3c796eb/EthLib/Execution/Proofs/Evm/Logic/Call.lean",
+      "relationship": "Gives the step of a CALL that sends a value, for a frame on the way. It says nothing about a contract, and leaves open that the run of the message aborts. This result uses the step and proves that the message to an account without code does not abort."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/ffee2219818fbdc0d74e95989ac0fa97f3c796eb/EthLib/Execution/Proofs/Blocks/SystemCall/BeaconRoots.lean",
+      "relationship": "Proves the answer of a query to the beacon roots contract from its code. That code reads storage and returns a word; it sends no ether and a query changes nothing. It is the closest full run of a deployed contract in EthLib."
+    }
+  ],
+  "research_direction": "Proves on the deployed code of WETH that every withdrawal within the balance succeeds and is paid in full, also when all holders withdraw at once.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "priority_evidence": "Searched the open, merged and closed track pull requests on 2026-12-27 for WETH, wrapped ether, withdraw, redeem, bank run and solvency. Pull requests on withdrawals and solvency are about validators and builders of the beacon chain. The only ones on WETH are the two of the same author listed as prior art, and neither shows that a withdrawal succeeds.",
+        "reference": "https://github.com/ethereum/EthLib/blob/ffee2219818fbdc0d74e95989ac0fa97f3c796eb/SOUNDNESS.md#L3448",
+        "title": "EthLib SOUNDNESS.md, the system contracts",
+        "authors": [
+          "ethereum/EthLib contributors"
+        ],
+        "relationship": "Lists the deployed contracts whose bytecode EthLib verifies: four system contracts. No contract of users is among them, and no statement there says that a contract pays out what it owes."
+      },
+      {
+        "priority_evidence": "Searched the open, merged and closed track pull requests on 2026-12-27 for WETH, wrapped ether, withdraw, redeem, bank run and solvency. Pull requests on withdrawals and solvency are about validators and builders of the beacon chain. The only ones on WETH are the two of the same author listed as prior art, and neither shows that a withdrawal succeeds.",
+        "reference": "https://etherscan.io/address/0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2#code",
+        "title": "Wrapped Ether (WETH9), the contract on mainnet",
+        "authors": [
+          "The WETH9 authors"
+        ],
+        "relationship": "The contract whose deployed code the statement quotes. Its source keeps balances in slot 3, and its function withdraw lowers the balance, sends the ether with the stipend of 2300 gas and logs the withdrawal."
+      }
+    ],
+    "discovery_basis": "Searched the open, merged and closed track pull requests on 2026-12-27 for WETH, wrapped ether, withdraw, redeem, bank run and solvency. Pull requests on withdrawals and solvency are about validators and builders of the beacon chain. The only ones on WETH are the two of the same author listed as prior art, and neither shows that a withdrawal succeeds."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-every-weth-withdrawal-is-paid-even-in-a-bank-run.json",
+    "reproduce": "Run pnp check research/submissions/ethlib-every-weth-withdrawal-is-paid-even-in-a-bank-run.json --lean at the declared track pin."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC5Dcc18f5b320CBc9873c01Ba3df2876690D002C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Submitted by JspIIV; compiled with Lean 4.36.0, axioms checked."
+  },
+  "limitations": "The statement is on the messages to the contract, one after the other. Fees, nonces and the inclusion in blocks are not part of it, and nothing else runs between two withdrawals. That the ether covers the balances at the start is a premise; the companion result on runs of blocks says when it lasts, and it is not joined here. A holder must have no code: a contract, or an account with a delegation of EIP-7702, may refuse ether or run out of the 2300 gas that WETH passes on. Neither the holder nor the contract may be a precompile in the map of the transaction. The slots of the holders in the queue must differ, which only a collision of Keccak-256 could break. An amount of 0 is left out. The ether of a holder with its payout must fit in 256 bits. Glamsterdam and later forks are not covered, as their gas has two parts. The bytes were read from mainnet on 2026-12-27 with eth_getCode from two providers."
+}
