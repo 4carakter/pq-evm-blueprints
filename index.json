@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "EthLib eth/72 Cells frontier: a shape-failing Cells answer still consumes its pending GetCells and is accepted by receiveEth (formal)",
       "targets": "EthLib.Networking.Devp2p.ForkSchedule EthLib.Base.Fork EthLib.Execution.Network.Status EthLib.Base.Hash32 EthLib.Execution.Network.CellMask EthLib.Execution.Network.CellsError EthLib.Execution.Network.EthSession",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6218-b5a64118bf2c-f703ba8f984d.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52105849055",
-      "updatedAt": "2026-12-27T16:33:25.634Z",
+      "updatedAt": "2026-12-27T16:33:32.125Z",
       "commentId": 8123536030,
       "githubAuthorId": 280343310,
       "prCreatedAt": "2026-12-26T18:22:37Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T16:33:32.125Z"
     },
     {
       "id": "pr-6194-9d64104b4cec-88b65a1ff723",
