@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "EthLib InCountRange window exact: offset iff, empty iff zero count, no wrap aliasing past 2^64 (formal)",
       "targets": "EthLib.Consensus.InCountRange lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6117-b5bfa12bb0ed-bc1a6a15d318.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52072001161",
-      "updatedAt": "2026-12-27T08:37:21.876Z",
+      "updatedAt": "2026-12-27T08:37:28.545Z",
       "commentId": 8087598680,
       "githubAuthorId": 280397816,
       "prCreatedAt": "2026-12-26T07:25:39Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T08:37:28.545Z"
     },
     {
       "id": "pr-6103-2808e8b015b3-3e74b877cdaf",
