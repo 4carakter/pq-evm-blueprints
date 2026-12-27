@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "EthLib random-oracle fresh-answer collision exact frontier: probability exactly cache size over answer count, 1 if already collided",
       "targets": "OracleSpec.QueryCache OracleSpec.ofFn OracleSpec.Range OracleSpec.QueryCache.toFn EthLib.Cryptography.Merkle.RandomOracle.Collision PFunctor.FreeM OracleSpec.toPFunctor OracleComp.instEvalDistSemantics",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6120-2e7aa6f4c3bc-606aeee91aff.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52072001161",
-      "updatedAt": "2026-12-27T09:00:47.877Z",
+      "updatedAt": "2026-12-27T09:00:54.521Z",
       "commentId": 8087963994,
       "githubAuthorId": 280329908,
       "prCreatedAt": "2026-12-26T07:46:46Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T09:00:54.521Z"
     },
     {
       "id": "pr-6118-09911056cfd1-2be428a7a05e",
