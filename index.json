@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact EthLib RLP byte-string identity frontier: an encoding is the string itself iff it is a single byte below 0x80 (formal)",
       "targets": "EthLib.Serialization.Rlp.RlpError EthLib.Serialization.Rlp.encodeBytes EthLib.Serialization.Rlp.isSingleLowByte",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6156-527e72d0417c-a8ec9b62453c.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52093343669",
-      "updatedAt": "2026-12-27T13:02:05.076Z",
+      "updatedAt": "2026-12-27T13:02:13.486Z",
       "commentId": 8093111747,
       "githubAuthorId": 283516480,
       "prCreatedAt": "2026-12-26T12:35:09Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T13:02:13.486Z"
     },
     {
       "id": "pr-6162-21b8156af26d-5c99433b7963",
