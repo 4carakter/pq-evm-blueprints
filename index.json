@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Light-client full-node gossip forwarding gate exact: finality and optimistic updates forward only when newer, due and locally derived (EthLib@e01e5968)",
       "targets": "EthLib.Consensus.Preset EthLib.Base.Fork EthLib.Consensus.Config EthLib.Consensus.LightClientForwarded EthLib.Consensus.LightClientUpdate EthLib.Consensus.LightClientFinalityUpdate EthLib.Consensus.LightClientOptimisticUpdate",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6178-5c1fa3207940-6d84b43f5f33.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52093343669",
-      "updatedAt": "2026-12-27T14:00:26.479Z",
+      "updatedAt": "2026-12-27T14:00:33.332Z",
       "commentId": 8095813583,
       "githubAuthorId": 322332735,
       "prCreatedAt": "2026-12-26T14:51:01Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T14:00:33.332Z"
     },
     {
       "id": "pr-6176-1fa99dc2eb4d-5b49314283cf",
