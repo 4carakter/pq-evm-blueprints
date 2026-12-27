@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "EthLib BeaconApi publishBlock soundness: engine-callback irrelevance, exact 200/202/400 trichotomy, level monotonicity, and rival witness iff",
       "targets": "EthLib.Consensus.Preset EthLib.Base.Fork EthLib.Consensus.BeaconApi.SubmitContext EthLib.Consensus.BlockSources EthLib.Consensus.Seen EthLib.Consensus.BeaconApi.BroadcastValidation EthLib.Consensus.SignedBeaconBlock",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6146-74d2b1d8bbe5-4baf0f104097.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52093343669",
-      "updatedAt": "2026-12-27T12:08:27.476Z",
+      "updatedAt": "2026-12-27T12:08:34.168Z",
       "commentId": 8091429978,
       "githubAuthorId": 140478729,
       "prCreatedAt": "2026-12-26T10:57:45Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T12:08:34.168Z"
     },
     {
       "id": "pr-6143-8b1d97bfc545-e9aa4010556c",
