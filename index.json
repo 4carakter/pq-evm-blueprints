@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact EthLib relay excluded-withdrawals zero frontier: excluded sum is zero iff every withdrawal to the fee recipient has amount zero (formal)",
       "targets": "EthLib.Consensus.Preset EthLib.Base.Fork EthLib.Consensus.ExecutionPayload EthLib.Base.Fork.instLE EthLib.Base.Fork.dencun EthLib.Consensus.ExecutionAddress EthLib.Consensus.RelayApi.excludedWithdrawals EthLib.Consensus.Withdrawal",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6035-14f077d10c07-7e57004bf798.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52005362024",
-      "updatedAt": "2026-12-27T01:36:22.962Z",
+      "updatedAt": "2026-12-27T01:36:29.346Z",
       "commentId": 8079318603,
       "githubAuthorId": 283516480,
       "prCreatedAt": "2026-12-25T23:41:33Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T01:36:29.346Z"
     },
     {
       "id": "pr-6034-31a69efce355-1a04e93fe937",
