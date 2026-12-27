@@ -14,7 +14,7 @@
       "verification": "verified",
       "title": "From Cancun through Hegota, incl. EIP-8141 frames naming it, an EOA's ether, nonce and code move only with a secp256k1 signature or claim for it",
       "targets": "EthLib.Base.Address EthLib.Execution.Blocks.BlockChain EthLib.Base.Fork EthLib.Execution.Blocks.Block EthLib.Execution.Transactions.Transaction EthLib.Base.Fork.instLE EthLib.Base.Fork.dencun EthLib.Execution.Blocks.Block.transactions",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -22,7 +22,7 @@
       ],
       "report": "reports/pr-6162-21b8156af26d-5c99433b7963.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52093343669",
-      "updatedAt": "2026-12-27T13:00:57.132Z",
+      "updatedAt": "2026-12-27T13:01:03.568Z",
       "commentId": 8117776044,
       "githubAuthorId": 81772833,
       "prCreatedAt": "2026-12-26T13:41:15Z",
