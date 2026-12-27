@@ -14,7 +14,7 @@
       "verification": "verified",
       "title": "Ether never leaves the six system contracts on EthLib chains before Hegota (EIP-7002, 7251, 8282, 4788, 2935): the byte-level lock #5181 rejects all six",
       "targets": "EthLib.Base.Address EthLib.Execution.Blocks.BlockChain EthLib.Base.Fork EthLib.Execution.Blocks.Block EthLib.Execution.Transactions.Transaction EthLib.Base.Fork.instLE EthLib.Base.Fork.dencun EthLib.Base.Fork.instLT EthLib.Base.Fork.hegota",
-      "status": "submitted",
+      "status": "provisional",
       "points": "0",
       "impact": null,
       "dependencies": [
@@ -22,7 +22,7 @@
       ],
       "report": "reports/pr-5963-794e326e528f-76b444805737.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52093343669",
-      "updatedAt": "2026-12-27T12:22:55.029Z",
+      "updatedAt": "2026-12-27T12:23:02.575Z",
       "commentId": 8119590037,
       "githubAuthorId": 348353396,
       "prCreatedAt": "2026-12-25T14:07:20Z",
