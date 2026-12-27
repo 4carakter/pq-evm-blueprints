@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Network blob wrapper item decoding exact first-failure taxonomy: shape, version, carrier, sidecar (EthLib@e01e5968)",
       "targets": "EthLib.Base.Fork EthLib.Serialization.Rlp.Item EthLib.Execution.Transactions.NetworkError EthLib.Execution.Transactions.NetworkBlobTransaction EthLib.Execution.Transactions.NetworkBlobTransaction.ofItem EthLib.Base.Fork.instLE",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6009-ee122490ea2b-2c1a76e94280.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/51989461960",
-      "updatedAt": "2026-12-27T00:05:13.109Z",
+      "updatedAt": "2026-12-27T00:05:20.853Z",
       "commentId": 8075011033,
       "githubAuthorId": 137722456,
       "prCreatedAt": "2026-12-25T19:49:23Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T00:05:20.853Z"
     },
     {
       "id": "pr-6011-53c67fa520ec-7b46e004a792",
