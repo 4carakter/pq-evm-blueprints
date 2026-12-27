@@ -21,14 +21,38 @@
       "impactReserve": "95",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-6214-58fce167babd-1ffe0a07a5ae",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-5204-c93d4912a9fb-3a040e29deca",
+            "points": "62",
+            "reason_excerpt": "Substantive reuse beyond routine infrastructure: the downstream proof applies the reachable partial-queue bound, builder-growth bound and pre-block withdrawal-readiness result, and directly uses the parent queue-preservation and withdrawal-index lemmas. These supply distinct obligations needed to extend withdrawal success to arbitrary accepted parent requests. Replacing them would require reconstructing run-level invariants and preservation arguments, not merely substituting a standard fact. The reused components are credited together, without separate awards for their internal splitting.",
+            "reason_hash": "6d9dac01c8c0a4c06b9ba0ce9e02a23b4aeb7d3b2b9b73724fd718c8cc3b177c"
+          },
+          {
+            "band": 1,
+            "id": "pr-5523-e6044f77cdcb-2d9b9cd0b638",
+            "points": "31",
+            "reason_excerpt": "Useful but replaceable infrastructure: the downstream validatorsFit proof extracts the genesis validator bound of 2^32 and combines it with the existing chain-growth bound to establish registry capacity without an external initial-population premise. This is concrete mathematical use, but only the initial-count projection is used; the broader anchor-horizon result is not. The award recognizes bounded infrastructure impact, not discovery credit or impact from the unused conclusions.",
+            "reason_hash": "8862dfb2bf3d8324e73089039df84150841202600c80021d19c6cbfe97a9a94f"
+          }
+        ],
+        "reason": "Award three bands total: 62 points and 31 points, respectively, from the existing 95-point reserve. Return the remaining 2 points to the downstream contributor; the 380-point upfront payout remains unchanged. The evidence supports distinct, nonduplicative uses, with no demonstrated circular attribution or artificial dependency splitting. Neither citations nor account arrangements contribute to these awards. The downstream contributor retains credit for the arbitrary-parent extension, payment and debt reasoning, and inclusive slot-capacity argument; the evidence does not justify band3 impact fo"
+      },
       "dependencies": [
         "pr-5204-c93d4912a9fb-3a040e29deca",
         "pr-5523-e6044f77cdcb-2d9b9cd0b638"
       ],
       "report": "reports/pr-6214-58fce167babd-1ffe0a07a5ae.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52105849055",
-      "updatedAt": "2026-12-27T16:37:42.951Z",
+      "updatedAt": "2026-12-27T16:37:49.560Z",
       "commentId": 8100047383,
       "githubAuthorId": 120090929,
       "prCreatedAt": "2026-12-26T18:04:02Z",
