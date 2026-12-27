@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Formal: Exact OR-homomorphism, zero-false-negative soundness, and log-list inclusion of EthLib.Execution.Blocks.Bloom (EthLib@7e6e4b91)",
       "targets": "EthLib.Execution.Blocks.Log EthLib.Execution.Blocks.Bloom.ofLogs EthLib.Execution.Blocks.Bloom.mayContain EthLib.Execution.Blocks.Bloom.ofEntry EthLib.Execution.Blocks.Bloom.entries",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6055-963a18c2bbd3-91a52c5351cf.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52005362024",
-      "updatedAt": "2026-12-27T03:36:18.171Z",
+      "updatedAt": "2026-12-27T03:36:24.156Z",
       "commentId": 8082040990,
       "githubAuthorId": 321795049,
       "prCreatedAt": "2026-12-26T02:05:14Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T03:36:24.156Z"
     },
     {
       "id": "pr-6058-202f2418ab49-e403b00f8052",
