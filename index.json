@@ -14,17 +14,20 @@
       "verification": "verified",
       "title": "libp2p peer ID text (SOUNDNESS.md L4055-4117): sharp 93-character bound, tooLong precedence, first-character errors, accepted fiber",
       "targets": "EthLib.Networking.Libp2p.PeerIdTextError EthLib.Networking.Libp2p.multihashOfText EthLib.Networking.Libp2p.PeerIdTextError.tooLong EthLib.Networking.Encoding.Multibase.tablePrefixes",
-      "status": "verifying",
+      "status": "rejected",
+      "reason": "content has unresolved adjudication; same-content resubmission is fenced",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6011-970865f37d1c-52936262a017.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52005362024",
-      "updatedAt": "2026-12-27T01:49:24.526Z",
+      "updatedAt": "2026-12-27T01:49:30.767Z",
       "commentId": 8108733062,
       "githubAuthorId": 280403592,
       "prCreatedAt": "2026-12-25T20:20:25Z",
-      "needsResume": true
+      "failureKind": "state",
+      "needsResume": false,
+      "decidedAt": "2026-12-27T01:49:30.767Z"
     },
     {
       "id": "pr-6029-92cab6861f17-33bcb359bec6",
