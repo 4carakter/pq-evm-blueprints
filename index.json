@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Sender locality of EthLib txpool_contentFrom replies",
       "targets": "EthLib.Execution.Rpc.ChainView EthLib.Execution.Rpc.PoolTransaction EthLib.Base.Address EthLib.Serialization.JsonRpc.RpcError EthLib.Execution.Rpc.ChainView.readParam EthLib.Serialization.JsonRpc.address",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6137-cbf01f7d2bfb-16919c6d16d8.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52077029887",
-      "updatedAt": "2026-12-27T11:24:41.348Z",
+      "updatedAt": "2026-12-27T11:24:48.845Z",
       "commentId": 8089926415,
       "githubAuthorId": 146405891,
       "prCreatedAt": "2026-12-26T09:27:34Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T11:24:48.845Z"
     },
     {
       "id": "pr-6111-9a4585ad73cf-9a8c35bb776a",
