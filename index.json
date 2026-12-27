@@ -15,7 +15,7 @@
       "title": "EthLib Snappy emitCopies is byte-optimal: no split of a copy into EthLib copy elements is shorter than what it writes",
       "targets": "EthLib.Networking.Snappy.copyOneOffsetBound EthLib.Networking.Snappy.maxCopyLength EthLib.Networking.Snappy.emitCopies EthLib.Networking.Snappy.copyOne EthLib.Networking.Snappy.copyTwo EthLib.Networking.Snappy.copyElement lambda ite",
       "status": "credited",
-      "points": "120",
+      "points": "130",
       "walletTotalPoints": {
         "impact_points": "236",
         "initial_points": "23308",
@@ -36,15 +36,15 @@
       "awardBudget": "150",
       "initialPaid": "120",
       "impactReserve": "30",
-      "reserveReturned": "0",
-      "reserveSettled": false,
+      "reserveReturned": "10",
+      "reserveSettled": true,
       "impact": {
         "downstream": "pr-6029-92cab6861f17-33bcb359bec6",
-        "status": "provisional",
+        "status": "settled",
         "budget": 30,
         "band_points": 10,
-        "paid_points": "0",
-        "returned_points": "0",
+        "paid_points": "20",
+        "returned_points": "10",
         "allocations": [
           {
             "band": 2,
@@ -61,7 +61,7 @@
       ],
       "report": "reports/pr-6029-92cab6861f17-33bcb359bec6.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52005362024",
-      "updatedAt": "2026-12-27T02:27:17.768Z",
+      "updatedAt": "2026-12-27T02:27:25.821Z",
       "commentId": 8078310140,
       "githubAuthorId": 81772833,
       "prCreatedAt": "2026-12-25T22:37:00Z",
