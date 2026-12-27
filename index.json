@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "EthLib SSZ vector slicing exact: overflow first, fixed width iff, zero-length variable accepts any input, table errors by name (formal)",
       "targets": "EthLib.Serialization.Ssz.Desc EthLib.Serialization.Ssz.Bytes GE.ge EthLib.Serialization.Ssz.bytesPerOffset EthLib.Serialization.Ssz.Err EthLib.Serialization.Ssz.vectorSlices EthLib.Serialization.Ssz.Err.offsetOverflow",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6036-8ab1920f0720-f97974f7ae45.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52005362024",
-      "updatedAt": "2026-12-27T01:38:30.963Z",
+      "updatedAt": "2026-12-27T01:38:37.150Z",
       "commentId": 8079553663,
       "githubAuthorId": 280396766,
       "prCreatedAt": "2026-12-25T23:56:28Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T01:38:37.150Z"
     },
     {
       "id": "pr-6035-14f077d10c07-7e57004bf798",
