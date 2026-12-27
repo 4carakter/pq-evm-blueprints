@@ -14,17 +14,20 @@
       "verification": "verified",
       "title": "With no sync committee seat, a 32 ETH validator can be offline for 150 days while mainnet finalizes, lose under 0.25 ETH and keep its voting weight",
       "targets": "EthLib.Consensus.Preset EthLib.Consensus.Config EthLib.Consensus.SignatureChecks EthLib.Base.Fork EthLib.Base.Fork.instLE EthLib.Base.Fork.altair EthLib.Consensus.BeaconState EthLib.Consensus.Gwei EthLib.Consensus.AccessorError",
-      "status": "verifying",
+      "status": "rejected",
+      "reason": "one active contribution per GitHub account; finish or expire the existing claim",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6112-6dbe9f623ff9-ac31add23c8a.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52072001161",
-      "updatedAt": "2026-12-27T07:39:33.332Z",
+      "updatedAt": "2026-12-27T07:39:38.503Z",
       "commentId": 8087079327,
       "githubAuthorId": 154350916,
       "prCreatedAt": "2026-12-26T06:56:23Z",
-      "needsResume": true
+      "failureKind": "state",
+      "needsResume": false,
+      "decidedAt": "2026-12-27T07:39:38.503Z"
     },
     {
       "id": "pr-6091-6716fcf24fe2-510132b7b268",
