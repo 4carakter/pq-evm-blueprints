@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "EthLib PeerDAS by-range response exact length: served slots times distinct columns, sharp bound (EthLib@e01e5968)",
       "targets": "EthLib.Consensus.Preset EthLib.Consensus.Config EthLib.Consensus.DataColumnSidecarsByRangeRequest EthLib.Consensus.ResponseSidecar EthLib.Consensus.isValidDataColumnSidecarsByRangeResponse EthLib.Consensus.Slot",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6136-c2335ab11770-15669a22c2bf.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52074510832",
-      "updatedAt": "2026-12-27T11:07:01.705Z",
+      "updatedAt": "2026-12-27T11:07:08.003Z",
       "commentId": 8089717828,
       "githubAuthorId": 152529243,
       "prCreatedAt": "2026-12-26T09:26:22Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T11:07:08.003Z"
     },
     {
       "id": "pr-6134-78731d0127cf-9f3fcbd784d5",
