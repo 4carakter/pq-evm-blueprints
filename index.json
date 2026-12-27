@@ -15,7 +15,7 @@
       "title": "From Gloas through PQ, EthLib withdrawals succeed after any accepted parent requests and header on mainnet-preset runs from genesis",
       "targets": "EthLib.Base.Fork EthLib.Consensus.Config EthLib.Consensus.SignatureChecks EthLib.Consensus.ForkedBeaconState EthLib.Consensus.Preset.mainnet EthLib.Consensus.BeaconState EthLib.Consensus.BeaconBlock EthLib.Base.Fork.instLE",
       "status": "credited",
-      "points": "380",
+      "points": "382",
       "walletTotalPoints": {
         "impact_points": "0",
         "initial_points": "1655",
@@ -36,15 +36,15 @@
       "awardBudget": "475",
       "initialPaid": "380",
       "impactReserve": "95",
-      "reserveReturned": "0",
-      "reserveSettled": false,
+      "reserveReturned": "2",
+      "reserveSettled": true,
       "impact": {
         "downstream": "pr-6214-58fce167babd-1ffe0a07a5ae",
-        "status": "provisional",
+        "status": "settled",
         "budget": 95,
         "band_points": 31,
-        "paid_points": "0",
-        "returned_points": "0",
+        "paid_points": "93",
+        "returned_points": "2",
         "allocations": [
           {
             "band": 2,
@@ -69,7 +69,7 @@
       ],
       "report": "reports/pr-6214-58fce167babd-1ffe0a07a5ae.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52105849055",
-      "updatedAt": "2026-12-27T16:52:06.596Z",
+      "updatedAt": "2026-12-27T16:52:14.149Z",
       "commentId": 8100047383,
       "githubAuthorId": 120090929,
       "prCreatedAt": "2026-12-26T18:04:02Z",
