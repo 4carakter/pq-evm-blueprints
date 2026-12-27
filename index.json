@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact KZG powers and coset-shift splice over EthLib: checkpoint and resume at every split (formal)",
       "targets": "EthLib.Cryptography.Bls.Fr EthLib.Cryptography.Kzg.computePowersAux EthLib.Cryptography.Montgomery.instMul EthLib.Cryptography.Montgomery.instWordsSucc EthLib.Cryptography.Montgomery.instWordsOfNatNat",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6122-f712e844aa66-7f3b2f696d5d.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52072001161",
-      "updatedAt": "2026-12-27T09:38:39.915Z",
+      "updatedAt": "2026-12-27T09:38:46.208Z",
       "commentId": 8116081422,
       "githubAuthorId": 280398212,
       "prCreatedAt": "2026-12-26T07:50:28Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T09:38:46.208Z"
     },
     {
       "id": "pr-6096-053eb4c49104-abed8be36095",
