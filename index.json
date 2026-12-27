@@ -14,8 +14,13 @@
       "verification": "verified",
       "title": "From Gloas through PQ, EthLib withdrawals succeed after any accepted parent requests and header on mainnet-preset runs from genesis",
       "targets": "EthLib.Base.Fork EthLib.Consensus.Config EthLib.Consensus.SignatureChecks EthLib.Consensus.ForkedBeaconState EthLib.Consensus.Preset.mainnet EthLib.Consensus.BeaconState EthLib.Consensus.BeaconBlock EthLib.Base.Fork.instLE",
-      "status": "provisional",
-      "points": "0",
+      "status": "credited",
+      "points": "380",
+      "awardBudget": "475",
+      "initialPaid": "380",
+      "impactReserve": "95",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-5204-c93d4912a9fb-3a040e29deca",
@@ -23,11 +28,12 @@
       ],
       "report": "reports/pr-6214-58fce167babd-1ffe0a07a5ae.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52105849055",
-      "updatedAt": "2026-12-27T16:34:06.911Z",
+      "updatedAt": "2026-12-27T16:34:12.376Z",
       "commentId": 8100047383,
       "githubAuthorId": 120090929,
       "prCreatedAt": "2026-12-26T18:04:02Z",
-      "needsResume": true
+      "needsResume": true,
+      "decidedAt": "2026-12-27T16:34:12.376Z"
     },
     {
       "id": "pr-6218-b5a64118bf2c-f703ba8f984d",
