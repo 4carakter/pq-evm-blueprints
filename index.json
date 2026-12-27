@@ -14,19 +14,25 @@
       "verification": "verified",
       "title": "EthLib Snappy emitCopies is byte-optimal: no split of a copy into EthLib copy elements is shorter than what it writes",
       "targets": "EthLib.Networking.Snappy.copyOneOffsetBound EthLib.Networking.Snappy.maxCopyLength EthLib.Networking.Snappy.emitCopies EthLib.Networking.Snappy.copyOne EthLib.Networking.Snappy.copyTwo EthLib.Networking.Snappy.copyElement lambda ite",
-      "status": "provisional",
-      "points": "0",
+      "status": "credited",
+      "points": "120",
+      "awardBudget": "150",
+      "initialPaid": "120",
+      "impactReserve": "30",
+      "reserveReturned": "0",
+      "reserveSettled": false,
       "impact": null,
       "dependencies": [
         "pr-4508-62a7f7ff6e5b-bab912a9f124"
       ],
       "report": "reports/pr-6029-92cab6861f17-33bcb359bec6.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52005362024",
-      "updatedAt": "2026-12-27T02:19:14.477Z",
+      "updatedAt": "2026-12-27T02:19:21.549Z",
       "commentId": 8078310140,
       "githubAuthorId": 81772833,
       "prCreatedAt": "2026-12-25T22:37:00Z",
-      "needsResume": true
+      "needsResume": true,
+      "decidedAt": "2026-12-27T02:19:21.549Z"
     },
     {
       "id": "pr-5839-45a45b1ec62d-7b1c366a089a",
