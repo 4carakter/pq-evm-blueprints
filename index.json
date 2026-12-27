@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact EthLib JSON-RPC request admission frontier: accepted iff version 2.0, known members only, positional params; first failing gate decides (formal)",
       "targets": "EthLib.Execution.Rpc.Request EthLib.Serialization.JsonRpc.Read EthLib.Execution.Rpc.request EthLib.Execution.Rpc.requestIdJson EthLib.Execution.Rpc.Request.id EthLib.Execution.Rpc.Request.method EthLib.Execution.Rpc.Request.params",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6098-7504d47974b6-38a154327521.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52072001161",
-      "updatedAt": "2026-12-27T09:48:45.539Z",
+      "updatedAt": "2026-12-27T09:48:52.295Z",
       "commentId": 8086235222,
       "githubAuthorId": 280343319,
       "prCreatedAt": "2026-12-26T06:04:11Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T09:48:52.295Z"
     },
     {
       "id": "pr-6099-ed057de9e9e3-67a98106e122",
