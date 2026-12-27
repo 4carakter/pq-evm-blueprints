@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "The light client admits no fork at or past PQ, which is what makes its hardwired BLS checks sound",
       "targets": "EthLib.Consensus.Preset EthLib.Base.Fork EthLib.Exports.Result EthLib.Consensus.Exports.lightClientPresetAndFork EthLib.Base.Fork.instLE EthLib.Base.Fork.altair EthLib.Base.Fork.instLT EthLib.Base.Fork.pq",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6148-7a6950084350-9a13023590aa.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52093343669",
-      "updatedAt": "2026-12-27T12:14:03.972Z",
+      "updatedAt": "2026-12-27T12:14:11.888Z",
       "commentId": 8108792991,
       "githubAuthorId": 19184636,
       "prCreatedAt": "2026-12-26T11:19:16Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T12:14:11.888Z"
     },
     {
       "id": "pr-6147-5485a5c010b0-6618effc624a",
