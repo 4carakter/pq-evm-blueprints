@@ -1,0 +1,83 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "The transactions of an account are numbered without a gap over any run of blocks, and its nonce at the end counts every one of them",
+  "claim": "Over pinned EthLib ffee2219818fbdc0d74e95989ac0fa97f3c796eb, EthLibNoncesHaveNoGap.result proves the following. Take a run of blocks that EthLib accepts one after another, each at a fork from Paris on and before Hegota, and an account with a nonce n of at least 1, no code, and no signed EIP-7702 authorization in the blocks. List the transactions of the blocks whose signature recovers to the account, in the order of the chain. Their nonces are n, n + 1, n + 2 and so on, with none left out and none out of order. After the blocks the nonce of the account is n plus the number of these transactions. So two reads of the nonce tell exactly how many transactions the account sent in between, and which nonces they carry.",
+  "novelty": "EthLib proves that of two transactions of one sender the later one has the higher nonce, which rules out a replay. That leaves gaps open: nonces 5 and then 9 would satisfy it, and the nonce of the account could grow with no transaction at all. This theorem proves the exact list and the exact final nonce. For that it uses, with its own proof, that nothing else moves the nonce of such an account, as a merged record shows from Cancun on: no call or creation of another account, no fee, system call, withdrawal, deletion or clearing of empty accounts. It then counts through the transactions of a body and from block to block.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/4893",
+      "relationship": "Merged: over a chain without a signature of an account without code, its ether and nonce stay. Here the account does sign, and its transactions are counted and numbered."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/ffee2219818fbdc0d74e95989ac0fa97f3c796eb/EthLib/Execution/Proofs/Blocks/Replay.lean",
+      "relationship": "ChainRun.nonce_lt and ChainRun.eq_of_nonce_eq: later transactions of a sender have higher nonces, so none runs twice. An order, with no statement about gaps or about the final nonce."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/ffee2219818fbdc0d74e95989ac0fa97f3c796eb/EthLib/Execution/Proofs/Evm/Call/Unmarked.lean",
+      "relationship": "unmarked_processMessage: no message marks an account with a nonce and no code for deletion. Used here. It does not say that the nonce stays."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/ffee2219818fbdc0d74e95989ac0fa97f3c796eb/EthLib/Execution/Proofs/Evm/Call/Fresh.lean",
+      "relationship": "createsFresh_processMessage: a message creates accounts only at fresh addresses. Used here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/4678",
+      "relationship": "Open: incrementNonce adds one to the nonce of an account. One write, with no transaction or chain."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/4691",
+      "relationship": "Open: the pending and queued parts of the transaction pool. It is about transactions that wait in a pool and not about those in blocks."
+    }
+  ],
+  "research_direction": "Proves that the chain holds the transactions of an account in full sequence, and that its nonce counts them.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "priority_evidence": "Searched the open, merged and closed track pull requests on 2026-12-24 for nonce, transaction count, gapless, consecutive nonce, every nonce, incrementNonce and getTransactionCount, and the nonce theorems of EthLib. The hits are about one nonce write (4678), the order of the pool (4691, 5219), the RPC view of an account (1944) or nonces of ciphers. The merged 4893 keeps the nonce of an account that signs nothing. None counts the transactions of an account in a block or a chain.",
+        "reference": "https://eips.ethereum.org/EIPS/eip-2681",
+        "title": "EIP-2681: Limit account nonce to 2^64-1",
+        "authors": [
+          "Alex Beregszaszi"
+        ],
+        "relationship": "Sets the range of the nonce that the theorem counts in."
+      },
+      {
+        "priority_evidence": "Searched the open, merged and closed track pull requests on 2026-12-24 for nonce, transaction count, gapless, consecutive nonce, every nonce, incrementNonce and getTransactionCount, and the nonce theorems of EthLib. The hits are about one nonce write (4678), the order of the pool (4691, 5219), the RPC view of an account (1944) or nonces of ciphers. The merged 4893 keeps the nonce of an account that signs nothing. None counts the transactions of an account in a block or a chain.",
+        "reference": "https://eips.ethereum.org/EIPS/eip-7702",
+        "title": "EIP-7702: Set Code for EOAs",
+        "authors": [
+          "Vitalik Buterin",
+          "Sam Wilson",
+          "Ansgar Dietrichs",
+          "lightclient"
+        ],
+        "relationship": "An authorization also raises the nonce, so the theorem asks that the account signed none."
+      },
+      {
+        "priority_evidence": "Searched the open, merged and closed track pull requests on 2026-12-24 for nonce, transaction count, gapless, consecutive nonce, every nonce, incrementNonce and getTransactionCount, and the nonce theorems of EthLib. The hits are about one nonce write (4678), the order of the pool (4691, 5219), the RPC view of an account (1944) or nonces of ciphers. The merged 4893 keeps the nonce of an account that signs nothing. None counts the transactions of an account in a block or a chain.",
+        "reference": "https://github.com/ethereum/EthLib/blob/ffee2219818fbdc0d74e95989ac0fa97f3c796eb/EthLib/Execution/Blocks/Transition.lean",
+        "title": "EthLib, the state transition of the execution layer",
+        "authors": [
+          "ethereum/EthLib contributors"
+        ],
+        "relationship": "stateTransition, the function that the run of blocks repeats."
+      }
+    ],
+    "discovery_basis": "Searched the open, merged and closed track pull requests on 2026-12-24 for nonce, transaction count, gapless, consecutive nonce, every nonce, incrementNonce and getTransactionCount, and the nonce theorems of EthLib. The hits are about one nonce write (4678), the order of the pool (4691, 5219), the RPC view of an account (1944) or nonces of ciphers. The merged 4893 keeps the nonce of an account that signs nothing. None counts the transactions of an account in a block or a chain."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-account-transactions-are-numbered-without-a-gap.json",
+    "reproduce": "Run pnp check research/submissions/ethlib-account-transactions-are-numbered-without-a-gap.json --lean at the declared track pin."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC5Dcc18f5b320CBc9873c01Ba3df2876690D002C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Submitted by JspIIV; compiled with Lean 4.36.0, axioms checked."
+  },
+  "limitations": "The account must have a nonce of at least 1 and no code at the start, and must sign no EIP-7702 authorization in the run. A delegated account can raise its nonce by creating contracts, and an authorization raises it as well, so for those the count is not exact. A fresh account with nonce 0 is left out. A sender is the address that the signature recovers to, and nothing is said about how hard a forgery is. Forks before Paris and from Hegota are not covered. The theorem is about EthLib's definitions, not about a deployed client."
+}
