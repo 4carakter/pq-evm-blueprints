@@ -14,17 +14,18 @@
       "verification": "verified",
       "title": "EIP-8141: Exact attainable envelope lengths and minimum gas reservations at frame transaction admission",
       "targets": "EthLib.Base.Fork EthLib.Execution.Evm.BlockEnvironment EthLib.Execution.Transactions.BlockGas EthLib.Execution.State.TransactionState EthLib.Execution.FrameTransactions.FrameTransaction EthLib.Execution.FrameTransactions.Frame",
-      "status": "submitted",
+      "status": "expired",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6102-8081c882b0be-d679b61e91ae.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52072001161",
-      "updatedAt": "2026-12-27T09:55:58.847Z",
+      "updatedAt": "2026-12-27T09:56:05.479Z",
       "commentId": 8086244311,
       "githubAuthorId": 94739453,
       "prCreatedAt": "2026-12-26T06:08:45Z",
-      "needsResume": true
+      "failureKind": "state",
+      "needsResume": false
     },
     {
       "id": "pr-6099-ed057de9e9e3-67a98106e122",
