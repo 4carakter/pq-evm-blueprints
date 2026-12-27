@@ -1,6 +1,82 @@
 {
   "entries": [
     {
+      "id": "pr-6214-58fce167babd-1ffe0a07a5ae",
+      "contract": "0xa066dD0c424FEc9dA22B9309dBabd57228d5114c",
+      "chainId": 61999,
+      "repository": "MuncleUscles/pq-evm-blueprints",
+      "pr": 6214,
+      "head": "58fce167babdf6cd2fa2dc28e978d907044c5daf",
+      "wallet": "0x6104e7Dd06E06D8405a2a14F907983154d0B7D80",
+      "policy": "6504cc88f7cc8deded79537d689cf04199d62fd8b2262e92f6ae7ae0ff33160c",
+      "protocolCommit": "da044c0f7b80e61da5d03305fd5391083ab82a94",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "From Gloas through PQ, EthLib withdrawals succeed after any accepted parent requests and header on mainnet-preset runs from genesis",
+      "targets": "EthLib.Base.Fork EthLib.Consensus.Config EthLib.Consensus.SignatureChecks EthLib.Consensus.ForkedBeaconState EthLib.Consensus.Preset.mainnet EthLib.Consensus.BeaconState EthLib.Consensus.BeaconBlock EthLib.Base.Fork.instLE",
+      "status": "credited",
+      "points": "380",
+      "walletTotalPoints": {
+        "impact_points": "0",
+        "initial_points": "1655",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "1655",
+        "problem": "pq-evm-blueprints",
+        "returned_points": "255",
+        "total_award_budgets": "591375",
+        "total_awarded": "590275",
+        "total_impact_points": "9221",
+        "total_initial_points": "581054",
+        "total_note_points": "12000",
+        "total_reserved_points": "1100",
+        "total_returned_points": "111729",
+        "transferable": false
+      },
+      "awardBudget": "475",
+      "initialPaid": "380",
+      "impactReserve": "95",
+      "reserveReturned": "0",
+      "reserveSettled": false,
+      "impact": {
+        "downstream": "pr-6214-58fce167babd-1ffe0a07a5ae",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-5204-c93d4912a9fb-3a040e29deca",
+            "points": "62",
+            "reason_excerpt": "Substantive reuse beyond routine infrastructure: the downstream proof applies the reachable partial-queue bound, builder-growth bound and pre-block withdrawal-readiness result, and directly uses the parent queue-preservation and withdrawal-index lemmas. These supply distinct obligations needed to extend withdrawal success to arbitrary accepted parent requests. Replacing them would require reconstructing run-level invariants and preservation arguments, not merely substituting a standard fact. The reused components are credited together, without separate awards for their internal splitting.",
+            "reason_hash": "6d9dac01c8c0a4c06b9ba0ce9e02a23b4aeb7d3b2b9b73724fd718c8cc3b177c"
+          },
+          {
+            "band": 1,
+            "id": "pr-5523-e6044f77cdcb-2d9b9cd0b638",
+            "points": "31",
+            "reason_excerpt": "Useful but replaceable infrastructure: the downstream validatorsFit proof extracts the genesis validator bound of 2^32 and combines it with the existing chain-growth bound to establish registry capacity without an external initial-population premise. This is concrete mathematical use, but only the initial-count projection is used; the broader anchor-horizon result is not. The award recognizes bounded infrastructure impact, not discovery credit or impact from the unused conclusions.",
+            "reason_hash": "8862dfb2bf3d8324e73089039df84150841202600c80021d19c6cbfe97a9a94f"
+          }
+        ],
+        "reason": "Award three bands total: 62 points and 31 points, respectively, from the existing 95-point reserve. Return the remaining 2 points to the downstream contributor; the 380-point upfront payout remains unchanged. The evidence supports distinct, nonduplicative uses, with no demonstrated circular attribution or artificial dependency splitting. Neither citations nor account arrangements contribute to these awards. The downstream contributor retains credit for the arbitrary-parent extension, payment and debt reasoning, and inclusive slot-capacity argument; the evidence does not justify band3 impact fo"
+      },
+      "dependencies": [
+        "pr-5204-c93d4912a9fb-3a040e29deca",
+        "pr-5523-e6044f77cdcb-2d9b9cd0b638"
+      ],
+      "report": "reports/pr-6214-58fce167babd-1ffe0a07a5ae.json",
+      "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52105849055",
+      "updatedAt": "2026-12-27T16:50:41.537Z",
+      "commentId": 8100047383,
+      "githubAuthorId": 120090929,
+      "prCreatedAt": "2026-12-26T18:04:02Z",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T16:34:12.376Z"
+    },
+    {
       "id": "pr-6196-35d243cdfef1-77cef2615395",
       "contract": "0xa066dD0c424FEc9dA22B9309dBabd57228d5114c",
       "chainId": 61999,
@@ -110,82 +186,6 @@
       "githubAuthorId": 211718400,
       "prCreatedAt": "2026-12-26T19:11:02Z",
       "needsResume": true
-    },
-    {
-      "id": "pr-6214-58fce167babd-1ffe0a07a5ae",
-      "contract": "0xa066dD0c424FEc9dA22B9309dBabd57228d5114c",
-      "chainId": 61999,
-      "repository": "MuncleUscles/pq-evm-blueprints",
-      "pr": 6214,
-      "head": "58fce167babdf6cd2fa2dc28e978d907044c5daf",
-      "wallet": "0x6104e7Dd06E06D8405a2a14F907983154d0B7D80",
-      "policy": "6504cc88f7cc8deded79537d689cf04199d62fd8b2262e92f6ae7ae0ff33160c",
-      "protocolCommit": "da044c0f7b80e61da5d03305fd5391083ab82a94",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "From Gloas through PQ, EthLib withdrawals succeed after any accepted parent requests and header on mainnet-preset runs from genesis",
-      "targets": "EthLib.Base.Fork EthLib.Consensus.Config EthLib.Consensus.SignatureChecks EthLib.Consensus.ForkedBeaconState EthLib.Consensus.Preset.mainnet EthLib.Consensus.BeaconState EthLib.Consensus.BeaconBlock EthLib.Base.Fork.instLE",
-      "status": "credited",
-      "points": "380",
-      "walletTotalPoints": {
-        "impact_points": "0",
-        "initial_points": "1655",
-        "mode": "contribution points on this Intelligent Contract",
-        "note_points": "0",
-        "points": "1655",
-        "problem": "pq-evm-blueprints",
-        "returned_points": "255",
-        "total_award_budgets": "591375",
-        "total_awarded": "590275",
-        "total_impact_points": "9221",
-        "total_initial_points": "581054",
-        "total_note_points": "12000",
-        "total_reserved_points": "1100",
-        "total_returned_points": "111729",
-        "transferable": false
-      },
-      "awardBudget": "475",
-      "initialPaid": "380",
-      "impactReserve": "95",
-      "reserveReturned": "0",
-      "reserveSettled": false,
-      "impact": {
-        "downstream": "pr-6214-58fce167babd-1ffe0a07a5ae",
-        "status": "provisional",
-        "budget": 95,
-        "band_points": 31,
-        "paid_points": "0",
-        "returned_points": "0",
-        "allocations": [
-          {
-            "band": 2,
-            "id": "pr-5204-c93d4912a9fb-3a040e29deca",
-            "points": "62",
-            "reason_excerpt": "Substantive reuse beyond routine infrastructure: the downstream proof applies the reachable partial-queue bound, builder-growth bound and pre-block withdrawal-readiness result, and directly uses the parent queue-preservation and withdrawal-index lemmas. These supply distinct obligations needed to extend withdrawal success to arbitrary accepted parent requests. Replacing them would require reconstructing run-level invariants and preservation arguments, not merely substituting a standard fact. The reused components are credited together, without separate awards for their internal splitting.",
-            "reason_hash": "6d9dac01c8c0a4c06b9ba0ce9e02a23b4aeb7d3b2b9b73724fd718c8cc3b177c"
-          },
-          {
-            "band": 1,
-            "id": "pr-5523-e6044f77cdcb-2d9b9cd0b638",
-            "points": "31",
-            "reason_excerpt": "Useful but replaceable infrastructure: the downstream validatorsFit proof extracts the genesis validator bound of 2^32 and combines it with the existing chain-growth bound to establish registry capacity without an external initial-population premise. This is concrete mathematical use, but only the initial-count projection is used; the broader anchor-horizon result is not. The award recognizes bounded infrastructure impact, not discovery credit or impact from the unused conclusions.",
-            "reason_hash": "8862dfb2bf3d8324e73089039df84150841202600c80021d19c6cbfe97a9a94f"
-          }
-        ],
-        "reason": "Award three bands total: 62 points and 31 points, respectively, from the existing 95-point reserve. Return the remaining 2 points to the downstream contributor; the 380-point upfront payout remains unchanged. The evidence supports distinct, nonduplicative uses, with no demonstrated circular attribution or artificial dependency splitting. Neither citations nor account arrangements contribute to these awards. The downstream contributor retains credit for the arbitrary-parent extension, payment and debt reasoning, and inclusive slot-capacity argument; the evidence does not justify band3 impact fo"
-      },
-      "dependencies": [
-        "pr-5204-c93d4912a9fb-3a040e29deca",
-        "pr-5523-e6044f77cdcb-2d9b9cd0b638"
-      ],
-      "report": "reports/pr-6214-58fce167babd-1ffe0a07a5ae.json",
-      "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52105849055",
-      "updatedAt": "2026-12-27T16:37:56.392Z",
-      "commentId": 8100047383,
-      "githubAuthorId": 120090929,
-      "prCreatedAt": "2026-12-26T18:04:02Z",
-      "needsResume": true,
-      "decidedAt": "2026-12-27T16:34:12.376Z"
     },
     {
       "id": "pr-6218-b5a64118bf2c-f703ba8f984d",
