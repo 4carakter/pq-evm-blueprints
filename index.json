@@ -1,6 +1,74 @@
 {
   "entries": [
     {
+      "id": "pr-6162-21b8156af26d-5c99433b7963",
+      "contract": "0xa066dD0c424FEc9dA22B9309dBabd57228d5114c",
+      "chainId": 61999,
+      "repository": "MuncleUscles/pq-evm-blueprints",
+      "pr": 6162,
+      "head": "21b8156af26d852d33e02b2c962c611a22bb4df4",
+      "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+      "policy": "6504cc88f7cc8deded79537d689cf04199d62fd8b2262e92f6ae7ae0ff33160c",
+      "protocolCommit": "da044c0f7b80e61da5d03305fd5391083ab82a94",
+      "evidenceKind": "formal",
+      "verification": "verified",
+      "title": "From Cancun through Hegota, incl. EIP-8141 frames naming it, an EOA's ether, nonce and code move only with a secp256k1 signature or claim for it",
+      "targets": "EthLib.Base.Address EthLib.Execution.Blocks.BlockChain EthLib.Base.Fork EthLib.Execution.Blocks.Block EthLib.Execution.Transactions.Transaction EthLib.Base.Fork.instLE EthLib.Base.Fork.dencun EthLib.Execution.Blocks.Block.transactions",
+      "status": "credited",
+      "points": "380",
+      "walletTotalPoints": {
+        "impact_points": "236",
+        "initial_points": "24206",
+        "mode": "contribution points on this Intelligent Contract",
+        "note_points": "0",
+        "points": "24442",
+        "problem": "pq-evm-blueprints",
+        "returned_points": "4666",
+        "total_award_budgets": "582600",
+        "total_awarded": "581500",
+        "total_impact_points": "9159",
+        "total_initial_points": "572341",
+        "total_note_points": "12000",
+        "total_reserved_points": "1100",
+        "total_returned_points": "110036",
+        "transferable": false
+      },
+      "awardBudget": "475",
+      "initialPaid": "380",
+      "impactReserve": "95",
+      "reserveReturned": "0",
+      "reserveSettled": false,
+      "impact": {
+        "downstream": "pr-6162-21b8156af26d-5c99433b7963",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-4893-2e6fdd996851-430f18ee39b9",
+            "points": "62",
+            "reason_excerpt": "Substantive reuse beyond routine infrastructure: the downstream proof uses the earlier account invariant and its safe_processTransaction, safe_systemCall, stepRules_safe and stepRules_nopend lemmas to preserve the account through non-frame execution and block processing. These components supply a substantial foundation for the chain-level extension; replacing them would require reconstructing account-preservation arguments, not merely substituting a standard utility. The downstream result separately develops the claim-gated approval-context argument and joint induction, so the evidence support",
+            "reason_hash": "a11095580f11d02e559ce54f598edb382596fa0e3f8de7b1c324801172f72107"
+          }
+        ],
+        "reason": "Award two bands, totaling 62 points, from the existing 95-point attribution reserve. Verified proof-body use is supported by concrete descriptions of the reused invariant and execution lemmas, not merely a citation or import. The evidence does not justify a third band. The remaining 33 points return to the downstream contributor; the existing 380-point upfront payout and fixed 475-point total budget remain unchanged, with no recursive propagation."
+      },
+      "dependencies": [
+        "pr-4893-2e6fdd996851-430f18ee39b9"
+      ],
+      "report": "reports/pr-6162-21b8156af26d-5c99433b7963.json",
+      "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52093343669",
+      "updatedAt": "2026-12-27T13:24:53.182Z",
+      "commentId": 8117776044,
+      "githubAuthorId": 81772833,
+      "prCreatedAt": "2026-12-26T13:41:15Z",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T13:08:18.390Z"
+    },
+    {
       "id": "pr-6164-390fd2372da3-66c24fb6057a",
       "contract": "0xa066dD0c424FEc9dA22B9309dBabd57228d5114c",
       "chainId": 61999,
@@ -174,74 +242,6 @@
       "githubAuthorId": 283516480,
       "prCreatedAt": "2026-12-26T13:14:37Z",
       "needsResume": true
-    },
-    {
-      "id": "pr-6162-21b8156af26d-5c99433b7963",
-      "contract": "0xa066dD0c424FEc9dA22B9309dBabd57228d5114c",
-      "chainId": 61999,
-      "repository": "MuncleUscles/pq-evm-blueprints",
-      "pr": 6162,
-      "head": "21b8156af26d852d33e02b2c962c611a22bb4df4",
-      "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
-      "policy": "6504cc88f7cc8deded79537d689cf04199d62fd8b2262e92f6ae7ae0ff33160c",
-      "protocolCommit": "da044c0f7b80e61da5d03305fd5391083ab82a94",
-      "evidenceKind": "formal",
-      "verification": "verified",
-      "title": "From Cancun through Hegota, incl. EIP-8141 frames naming it, an EOA's ether, nonce and code move only with a secp256k1 signature or claim for it",
-      "targets": "EthLib.Base.Address EthLib.Execution.Blocks.BlockChain EthLib.Base.Fork EthLib.Execution.Blocks.Block EthLib.Execution.Transactions.Transaction EthLib.Base.Fork.instLE EthLib.Base.Fork.dencun EthLib.Execution.Blocks.Block.transactions",
-      "status": "credited",
-      "points": "380",
-      "walletTotalPoints": {
-        "impact_points": "236",
-        "initial_points": "24206",
-        "mode": "contribution points on this Intelligent Contract",
-        "note_points": "0",
-        "points": "24442",
-        "problem": "pq-evm-blueprints",
-        "returned_points": "4666",
-        "total_award_budgets": "582600",
-        "total_awarded": "581500",
-        "total_impact_points": "9159",
-        "total_initial_points": "572341",
-        "total_note_points": "12000",
-        "total_reserved_points": "1100",
-        "total_returned_points": "110036",
-        "transferable": false
-      },
-      "awardBudget": "475",
-      "initialPaid": "380",
-      "impactReserve": "95",
-      "reserveReturned": "0",
-      "reserveSettled": false,
-      "impact": {
-        "downstream": "pr-6162-21b8156af26d-5c99433b7963",
-        "status": "provisional",
-        "budget": 95,
-        "band_points": 31,
-        "paid_points": "0",
-        "returned_points": "0",
-        "allocations": [
-          {
-            "band": 2,
-            "id": "pr-4893-2e6fdd996851-430f18ee39b9",
-            "points": "62",
-            "reason_excerpt": "Substantive reuse beyond routine infrastructure: the downstream proof uses the earlier account invariant and its safe_processTransaction, safe_systemCall, stepRules_safe and stepRules_nopend lemmas to preserve the account through non-frame execution and block processing. These components supply a substantial foundation for the chain-level extension; replacing them would require reconstructing account-preservation arguments, not merely substituting a standard utility. The downstream result separately develops the claim-gated approval-context argument and joint induction, so the evidence support",
-            "reason_hash": "a11095580f11d02e559ce54f598edb382596fa0e3f8de7b1c324801172f72107"
-          }
-        ],
-        "reason": "Award two bands, totaling 62 points, from the existing 95-point attribution reserve. Verified proof-body use is supported by concrete descriptions of the reused invariant and execution lemmas, not merely a citation or import. The evidence does not justify a third band. The remaining 33 points return to the downstream contributor; the existing 380-point upfront payout and fixed 475-point total budget remain unchanged, with no recursive propagation."
-      },
-      "dependencies": [
-        "pr-4893-2e6fdd996851-430f18ee39b9"
-      ],
-      "report": "reports/pr-6162-21b8156af26d-5c99433b7963.json",
-      "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52093343669",
-      "updatedAt": "2026-12-27T13:10:20.631Z",
-      "commentId": 8117776044,
-      "githubAuthorId": 81772833,
-      "prCreatedAt": "2026-12-26T13:41:15Z",
-      "needsResume": true,
-      "decidedAt": "2026-12-27T13:08:18.390Z"
     },
     {
       "id": "pr-6156-527e72d0417c-a8ec9b62453c",
