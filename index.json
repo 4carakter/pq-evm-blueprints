@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "EthLib discv4: every reply fits the 1280-byte limit; the twelve-node cut is optimal for IPv6 nodes with two-byte ports; 16 nodes always need two packets",
       "targets": "EthLib.Cryptography.Secp256k1.Fn EthLib.Networking.Discv4.LocalNode EthLib.Networking.Discv4.PeerState EthLib.Networking.Discv4.Address EthLib.Networking.Discv4.Received EthLib.Networking.Discv4.Node",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6219-0919016e9ced-7d957baa92e2.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52161648744",
-      "updatedAt": "2026-12-27T20:54:07.379Z",
+      "updatedAt": "2026-12-27T20:54:14.008Z",
       "commentId": 8129380858,
       "githubAuthorId": 98682539,
       "prCreatedAt": "2026-12-26T18:25:45Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T20:54:14.008Z"
     },
     {
       "id": "pr-6121-c4bdc1562da1-9c45687d1fbd",
