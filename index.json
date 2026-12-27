@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "EthLib set-code intrinsic gas frontier exact: Glamsterdam below Fusaka iff 1780a + 2148k < base offset + 17184n",
       "targets": "EthLib.Base.Address EthLib.Execution.Transactions.Transaction EthLib.Execution.Transactions.Transaction.to EthLib.Execution.Transactions.Access EthLib.Execution.Transactions.Transaction.accesses EthLib.Base.Bytes32",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6065-14512d6df5ae-5a31c7fec1b7.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52016533005",
-      "updatedAt": "2026-12-27T04:29:03.329Z",
+      "updatedAt": "2026-12-27T04:29:14.531Z",
       "commentId": 8083524374,
       "githubAuthorId": 322333115,
       "prCreatedAt": "2026-12-26T03:27:47Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-27T04:29:14.531Z"
     },
     {
       "id": "pr-6064-fcb4eca5fd52-24df15a0a1e0",
