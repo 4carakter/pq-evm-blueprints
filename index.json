@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "EIP-8530 VRF reveal slot-aliasing exact frontier over pinned EthLib: leaf equality or sibling collision, with transfer converse",
       "targets": "EthLib.Cryptography.Vrf.VRFRoot EthLib.Cryptography.Vrf.VRFProof EthLib.Cryptography.Vrf.isValidVrfProof EthLib.Base.Bytes40 EthLib.Cryptography.Vrf.computeVrfLeaf EthLib.Cryptography.Vrf.VRF_TREE_DEPTH",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6281-d422f4a56b71-51990afeb3f3.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52186310407",
-      "updatedAt": "2026-12-28T03:57:34.112Z",
+      "updatedAt": "2026-12-28T03:57:41.822Z",
       "commentId": 8110421826,
       "githubAuthorId": 279905637,
       "prCreatedAt": "2026-12-27T01:52:13Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T03:57:41.822Z"
     },
     {
       "id": "pr-6280-527607305d89-f0e8f43d7a23",
