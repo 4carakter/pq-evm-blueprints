@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "EthLib SSZ lookupOption exact: first-match selector resolution and unknown/bad-declaration dichotomy (formal)",
       "targets": "EthLib.Serialization.Ssz.Desc EthLib.Serialization.Ssz.Err EthLib.Serialization.Ssz.lookupOption EthLib.Serialization.Ssz.Err.unknownSelector EthLib.Serialization.Ssz.Err.badDeclaration lambda Name getElem NatLtLength",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6267-ea2e2bb47d9a-64226230be7a.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52186268538",
-      "updatedAt": "2026-12-28T02:46:57.216Z",
+      "updatedAt": "2026-12-28T02:47:03.081Z",
       "commentId": 8108119016,
       "githubAuthorId": 280396766,
       "prCreatedAt": "2026-12-27T01:01:31Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T02:47:03.081Z"
     },
     {
       "id": "pr-6266-dc068f9b136c-6cd05073f9c1",
