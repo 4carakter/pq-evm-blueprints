@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "A pruned block access list is exempt from the store reader's present-exactly-at-its-fork rule, and withdrawals are not",
       "targets": "EthLib.Base.Fork EthLib.Base.Since EthLib.Engine.Exports.storeField EthLib.Base.Fork.instLE EthLib.Base.Fork.instDecidableLe EthLib.Base.Fork.glamsterdam EthLib.Base.Fork.shapella EthLib.Base.Bytes32 EthLib.Engine.Exports.WithdrawalEntry",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6347-2e530fac3e07-d20888beb463.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52230550941",
-      "updatedAt": "2026-12-28T12:31:05.742Z",
+      "updatedAt": "2026-12-28T12:31:16.306Z",
       "commentId": 8115009407,
       "githubAuthorId": 19184636,
       "prCreatedAt": "2026-12-27T07:37:06Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T12:31:16.306Z"
     },
     {
       "id": "pr-6343-4ec7a69e8d3e-8ad29f2e452b",
