@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "EthLib SSZ readUint exact: sharp 256^width bound, both-end digit laws, fiber and zero iff bytewise (formal)",
       "targets": "EthLib.Serialization.Ssz.Bytes EthLib.Serialization.Ssz.readUint Name getElem lambda OfGetElemOfDecidable",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6263-0ca8b8e3cb3f-1a36b6622985.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52186268538",
-      "updatedAt": "2026-12-28T02:22:35.578Z",
+      "updatedAt": "2026-12-28T02:22:44.949Z",
       "commentId": 8107876313,
       "githubAuthorId": 280396766,
       "prCreatedAt": "2026-12-27T00:48:02Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T02:22:44.949Z"
     },
     {
       "id": "pr-6264-a93b9bbcda68-f2691bd62700",
