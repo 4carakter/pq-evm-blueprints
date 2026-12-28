@@ -21,13 +21,30 @@
       "impactReserve": "95",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-6275-f3cd5600f488-416cad03f472",
+        "status": "provisional",
+        "budget": 95,
+        "band_points": 31,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-4428-a90cd846fb85-3d005475e50e",
+            "points": "62",
+            "reason_excerpt": "The credited artifact supplies the exact per-account transaction balance equation relating transfers, fees and refunds. Its independently verified proof-body use provides the transaction step in the downstream block ledger; its message lemmas also preserve the system address's lack of code. Replacing this contribution would require reproving the ledger through calls and creations, not merely substituting routine infrastructure. This supports substantive reuse beyond citation or import alone.",
+            "reason_hash": "638a10c6897305a85c3f409e23f57f4684e1f4d99ddbde16064edcf41ef10d22"
+          }
+        ],
+        "reason": "Award two bands, totaling 62 points from the existing 95-point reserve. The earlier transaction ledger and the downstream block-run theorem have distinct mathematical scopes: the latter adds system-call neutrality, withdrawals, receipt linkage and block-run induction. The evidence supports meaningful reuse rather than duplication, artificial splitting or circular attribution, but does not establish unusually strong impact warranting band3. The remaining 33 points return to the downstream contributor; the upfront payout and fixed total budget remain unchanged, with no recursive propagation."
+      },
       "dependencies": [
         "pr-4428-a90cd846fb85-3d005475e50e"
       ],
       "report": "reports/pr-6275-f3cd5600f488-416cad03f472.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52186310407",
-      "updatedAt": "2026-12-28T03:26:49.498Z",
+      "updatedAt": "2026-12-28T03:26:56.118Z",
       "commentId": 8108507028,
       "githubAuthorId": 98713940,
       "prCreatedAt": "2026-12-27T01:20:01Z",
