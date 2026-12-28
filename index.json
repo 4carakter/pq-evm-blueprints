@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Accepted execution transitions do not guarantee ERE archive round trips",
       "targets": "EthLib.Execution.Blocks.BlockChain EthLib.Execution.Blocks.Block EthLib.Base.Fork.paris EthLib.Execution.Transactions.Transaction EthLib.Execution.Blocks.BodyResult EthLib.Execution.Blocks.BlockError EthLib.Execution.State.State",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6247-5013afa18d8d-7b86d8dbbfd5.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52186268538",
-      "updatedAt": "2026-12-28T00:56:16.903Z",
+      "updatedAt": "2026-12-28T00:56:24.001Z",
       "commentId": 8133307228,
       "githubAuthorId": 98713940,
       "prCreatedAt": "2026-12-26T22:54:43Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T00:56:24.001Z"
     },
     {
       "id": "pr-6241-01df07098f50-33c577403719",
