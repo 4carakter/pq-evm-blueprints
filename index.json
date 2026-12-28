@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "EthLib simulated vs receipt transfer logs exact divergence: self-transfer logs before Glamsterdam, CALLCODE never (EthLib@e01e5968)",
       "targets": "EthLib.Base.Fork EthLib.Execution.Blocks.Log EthLib.Base.Address EthLib.Base.U256 EthLib.Execution.Evm.pushSimulatedTransferLog EthLib.Base.Fork.instLE EthLib.Base.Fork.glamsterdam EthLib.Base.Fork.instDecidableLe",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6265-5458ef00bd05-c60ebe71c493.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52186268538",
-      "updatedAt": "2026-12-28T02:41:19.113Z",
+      "updatedAt": "2026-12-28T02:41:25.235Z",
       "commentId": 8107902296,
       "githubAuthorId": 280342180,
       "prCreatedAt": "2026-12-27T00:50:00Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T02:41:25.235Z"
     },
     {
       "id": "pr-6268-d1584e3b1cf7-6cece446c8e1",
