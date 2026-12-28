@@ -14,17 +14,20 @@
       "verification": "verified",
       "title": "The header-proof exports separate an unreadable argument from a rejected proof, and classify the accumulator check exactly",
       "targets": "EthLib.Base.Bytes32 EthLib.Exports.Result EthLib.Base.ChainConfig EthLib.Base.ChainConfig.Exports.namedConfigOf EthLib.Execution.History.Exports.verifyHeaderProofOf EthLib.Execution.History.ProofType EthLib.Exports.toResult",
-      "status": "verifying",
+      "status": "rejected",
+      "reason": "previously rejected content cannot receive a fresh adjudication",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6269-cc0242112558-5974f482ae33.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52186268538",
-      "updatedAt": "2026-12-28T02:52:32.983Z",
+      "updatedAt": "2026-12-28T02:52:38.972Z",
       "commentId": 8108264696,
       "githubAuthorId": 19184636,
       "prCreatedAt": "2026-12-27T01:09:24Z",
-      "needsResume": true
+      "failureKind": "state",
+      "needsResume": false,
+      "decidedAt": "2026-12-28T02:52:38.972Z"
     },
     {
       "id": "pr-6271-57525717d616-11870189cadb",
