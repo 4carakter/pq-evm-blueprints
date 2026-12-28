@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "EthLib forkchoiceUpdated defect: zero safe applied by request finalizing transition block, identical state then -38002; safe below finalized applied (formal)",
       "targets": "EthLib.Engine.TransitionConfiguration EthLib.Engine.PayloadTree EthLib.Base.Hash32 EthLib.Engine.KnownPayload EthLib.Base.ZERO_HASH EthLib.Engine.KnownPayload.parentHash EthLib.Engine.KnownPayload.valid",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6264-a93b9bbcda68-f2691bd62700.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52186268538",
-      "updatedAt": "2026-12-28T02:24:57.624Z",
+      "updatedAt": "2026-12-28T02:25:07.385Z",
       "commentId": 8107884407,
       "githubAuthorId": 103346279,
       "prCreatedAt": "2026-12-27T00:48:21Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T02:25:07.385Z"
     },
     {
       "id": "pr-6263-0ca8b8e3cb3f-1a36b6622985",
