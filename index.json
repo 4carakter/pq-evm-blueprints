@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "A shortest reusable summary for ordered EthLib transaction pool queries",
       "targets": "EthLib.Execution.Rpc.PoolTransaction EthLib.Base.Address EthLib.Execution.Rpc.PoolTransaction.sender EthLib.Execution.Rpc.PoolTransaction.nonce EthLib.Execution.Rpc.keepFirst EthLib.Execution.Rpc.PoolSplit EthLib.Execution.Rpc.poolSplit",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6315-d0d2848e6e96-009f8c4db8b1.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52230544879",
-      "updatedAt": "2026-12-28T08:41:28.269Z",
+      "updatedAt": "2026-12-28T08:41:38.745Z",
       "commentId": 8111511338,
       "githubAuthorId": 7331668,
       "prCreatedAt": "2026-12-27T04:08:14Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T08:41:38.745Z"
     },
     {
       "id": "pr-6321-a6d18afd53e2-c3d0562042f6",
