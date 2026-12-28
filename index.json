@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "EthLib Builder API signature check exact: total, three-domain separation",
       "targets": "EthLib.Consensus.Config EthLib.Consensus.SignatureChecks EthLib.Serialization.Ssz.SszType EthLib.Serialization.Ssz.LawfulSszType EthLib.Serialization.Ssz.SszType.Sized EthLib.Cryptography.Bls.BLSPubkey EthLib.Cryptography.Bls.BLSSignature",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6244-07aadae20c36-112779c5a913.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52168059869",
-      "updatedAt": "2026-12-28T00:08:35.077Z",
+      "updatedAt": "2026-12-28T00:08:43.252Z",
       "commentId": 8124652696,
       "githubAuthorId": 279905927,
       "prCreatedAt": "2026-12-26T22:42:32Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T00:08:43.252Z"
     },
     {
       "id": "pr-6252-f3de5489361a-8e2debfb7d10",
