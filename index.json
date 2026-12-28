@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "EthLib devp2p session size-limit gap: oversize Hello and Disconnect accepted, same size rejected on shared capabilities",
       "targets": "EthLib.Networking.Devp2p.Capability EthLib.Networking.Devp2p.Hello EthLib.Cryptography.Secp256k1.Point EthLib.Serialization.Rlp.RlpError EthLib.Serialization.Rlp.encode EthLib.Networking.Devp2p.Message.toItem",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6340-eb2c518864e9-17bfd201f26c.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52230550941",
-      "updatedAt": "2026-12-28T12:03:33.602Z",
+      "updatedAt": "2026-12-28T12:03:42.395Z",
       "commentId": 8114602836,
       "githubAuthorId": 322333115,
       "prCreatedAt": "2026-12-27T07:12:34Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T12:03:42.395Z"
     },
     {
       "id": "pr-6309-130adba09eac-c1647b68ec3d",
