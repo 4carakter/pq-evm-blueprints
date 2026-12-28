@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "How many children fit in one DNS discovery branch: for a text budget of B characters the limit is exactly (B - 14) / 27, and it is reached",
       "targets": "EthLib.Networking.DnsDisc.Hash EthLib.Networking.DnsDisc.DnsError EthLib.Networking.DnsDisc.Entry EthLib.Networking.DnsDisc.Entry.parse EthLib.Networking.DnsDisc.Entry.branch lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6344-e22853cb43ea-8147350bb219.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52230550941",
-      "updatedAt": "2026-12-28T12:56:57.045Z",
+      "updatedAt": "2026-12-28T12:57:05.210Z",
       "commentId": 8150310257,
       "githubAuthorId": 98713940,
       "prCreatedAt": "2026-12-27T07:27:14Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T12:57:05.210Z"
     },
     {
       "id": "pr-6348-9425f6f85027-9216df23238e",
