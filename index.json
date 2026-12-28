@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "The transition-configuration export's argument checks run in a fixed, observable order",
       "targets": "EthLib.Base.Bytes32 EthLib.Exports.PyValue EthLib.Exports.Result EthLib.Engine.Exports.exchangeTransitionConfigurationOf EthLib.Exports.rejectArgument config total difficulty not below",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6255-46308e9adbdb-224805728c7c.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52186268538",
-      "updatedAt": "2026-12-28T01:29:21.871Z",
+      "updatedAt": "2026-12-28T01:29:28.811Z",
       "commentId": 8108102688,
       "githubAuthorId": 19184636,
       "prCreatedAt": "2026-12-27T00:17:27Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T01:29:28.811Z"
     },
     {
       "id": "pr-6260-26a92e8592de-536266bb6de7",
