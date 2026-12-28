@@ -14,17 +14,20 @@
       "verification": "verified",
       "title": "EthLib AES-CTR split exact: ctr over a block-aligned concatenation is ctr of the parts with the counter advanced past the first part (EthLib@e01e5968)",
       "targets": "EthLib.Cryptography.Aes.Block EthLib.Cryptography.Aes.xorKeystream EthLib.Cryptography.Aes.inc Dvd.dvd EthLib.Cryptography.Aes.ctr lambda",
-      "status": "verifying",
+      "status": "rejected",
+      "reason": "one active contribution per GitHub account; finish or expire the existing claim",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6331-5e2244aec348-eb36329c9937.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52230544879",
-      "updatedAt": "2026-12-28T10:03:23.816Z",
+      "updatedAt": "2026-12-28T10:03:28.694Z",
       "commentId": 8113394181,
       "githubAuthorId": 283515511,
       "prCreatedAt": "2026-12-27T06:00:33Z",
-      "needsResume": true
+      "failureKind": "state",
+      "needsResume": false,
+      "decidedAt": "2026-12-28T10:03:28.694Z"
     },
     {
       "id": "pr-6330-bfd5e0cbb113-0c6a00c63915",
