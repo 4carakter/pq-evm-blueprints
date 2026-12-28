@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Exact EthLib eth1 withdrawal-credentials frontier: prefix, zero middle, address readback, withdrawal address at every fork",
       "targets": "EthLib.Consensus.ExecutionAddress EthLib.Base.Bytes32 EthLib.Consensus.Validator EthLib.Base.Fork EthLib.Consensus.eth1WithdrawalCredentials EthLib.Consensus.ETH1_ADDRESS_WITHDRAWAL_PREFIX EthLib.Consensus.credentialAddress",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6288-b51b625fd289-be7cfbe388d2.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52186310407",
-      "updatedAt": "2026-12-28T04:10:42.296Z",
+      "updatedAt": "2026-12-28T04:10:49.713Z",
       "commentId": 8109648972,
       "githubAuthorId": 282216953,
       "prCreatedAt": "2026-12-27T02:17:41Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T04:10:49.713Z"
     },
     {
       "id": "pr-6286-a8ecbd034136-ee823500672d",
