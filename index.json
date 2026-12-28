@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "EthLib AES MixColumns branch number exact: deployed column weight at least 5, sharp, both directions",
       "targets": "EthLib.Cryptography.Aes.Block EthLib.Cryptography.Aes.Word EthLib.Cryptography.Aes.column EthLib.Cryptography.Aes.mixColumns EthLib.Cryptography.Aes.invMixColumns lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6248-215067db5961-c243f9e56d9b.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52186268538",
-      "updatedAt": "2026-12-28T00:16:31.289Z",
+      "updatedAt": "2026-12-28T00:16:41.461Z",
       "commentId": 8126857864,
       "githubAuthorId": 280226651,
       "prCreatedAt": "2026-12-26T22:59:38Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T00:16:41.461Z"
     },
     {
       "id": "pr-6246-7b8998541622-32b6582afb9b",
