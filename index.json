@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Signed proposer-preferences duty first-failure taxonomy exact: dependent root, signing root, BLS before PQ, leanXMSS from PQ (EthLib@e01e5968)",
       "targets": "EthLib.Consensus.Preset EthLib.Base.Fork EthLib.Consensus.Config EthLib.Consensus.Store EthLib.Consensus.BeaconState EthLib.Cryptography.Xmss.XMSSProver EthLib.Consensus.Root EthLib.Consensus.Slot EthLib.Consensus.ValidatorIndex",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6309-130adba09eac-c1647b68ec3d.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52230550941",
-      "updatedAt": "2026-12-28T11:59:45.341Z",
+      "updatedAt": "2026-12-28T11:59:53.706Z",
       "commentId": 8148568455,
       "githubAuthorId": 90349945,
       "prCreatedAt": "2026-12-27T03:47:11Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T11:59:53.706Z"
     },
     {
       "id": "pr-6342-9256e61bed5f-bcc1693ccd41",
