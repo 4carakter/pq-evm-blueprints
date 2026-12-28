@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "EthLib gossip Store.headState crashes with blockStateOfOtherFork on valid previous-epoch attestations and aggregates after any fork transition",
       "targets": "EthLib.Consensus.Config EthLib.Consensus.BeaconState EthLib.Consensus.Preset.minimal EthLib.Base.Fork.altair EthLib.Consensus.BeaconBlock EthLib.Consensus.Root EthLib.Consensus.Store EthLib.Consensus.SignedBeaconBlock",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6300-5ba52763cdaf-ad9057ed9bf2.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52213965917",
-      "updatedAt": "2026-12-28T05:32:47.158Z",
+      "updatedAt": "2026-12-28T05:32:54.800Z",
       "commentId": 8110642726,
       "githubAuthorId": 60116067,
       "prCreatedAt": "2026-12-27T03:16:12Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T05:32:54.800Z"
     },
     {
       "id": "pr-6293-9389ff75791a-ff0893d53d67",
