@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "Inclusion-delay attester-reward delay-count exact frontier: min(N,floor(B/k)) delays earn at least k, full maximum only at delay 1",
       "targets": "EthLib.Consensus.Preset EthLib.Consensus.Gwei EthLib.Consensus.Preset.PROPOSER_REWARD_QUOTIENT EthLib.Consensus.TransitionError EthLib.Consensus.inclusionAttesterReward Min.min lambda",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6310-b266bc020fc7-5ad332c15ef8.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52213965917",
-      "updatedAt": "2026-12-28T06:58:01.392Z",
+      "updatedAt": "2026-12-28T06:58:09.228Z",
       "commentId": 8111247758,
       "githubAuthorId": 280332885,
       "prCreatedAt": "2026-12-27T03:51:23Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T06:58:09.228Z"
     },
     {
       "id": "pr-6307-fb2203403fa7-67c620dd3207",
