@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "EthLib ERC-2335 keystore sync exact: written keystore decrypts to the secret iff caller KDF limits admit",
       "targets": "EthLib.Cryptography.Keystore.KdfLimits EthLib.Cryptography.Keystore.Kdf EthLib.Cryptography.Aes.Block EthLib.Cryptography.Keystore.Metadata EthLib.Cryptography.Keystore.KeystoreError EthLib.Cryptography.Keystore.encrypt",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6308-5da2cfc1591f-ce4ab5c1dd8a.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52213965917",
-      "updatedAt": "2026-12-28T07:40:51.197Z",
+      "updatedAt": "2026-12-28T07:41:01.093Z",
       "commentId": 8111035812,
       "githubAuthorId": 279915592,
       "prCreatedAt": "2026-12-27T03:39:34Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T07:41:01.093Z"
     },
     {
       "id": "pr-6313-cb9516e42c81-4e00c5fed96c",
