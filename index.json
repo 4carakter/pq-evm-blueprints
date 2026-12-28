@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "The Engine API error-object export is exact: its code table is complete and sound, and the object a caller gets does not depend on which error carries the code",
       "targets": "EthLib.Engine.EngineError EthLib.Exports.Result EthLib.Engine.Exports.errorObjectOf EthLib.Engine.EngineError.code EthLib.Base.Json.toText EthLib.Serialization.JsonRpc.rpcErrorJson EthLib.Engine.EngineError.toRpcError",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6268-d1584e3b1cf7-6cece446c8e1.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52186268538",
-      "updatedAt": "2026-12-28T02:49:34.130Z",
+      "updatedAt": "2026-12-28T02:49:44.192Z",
       "commentId": 8108231164,
       "githubAuthorId": 19184636,
       "prCreatedAt": "2026-12-27T01:07:45Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T02:49:44.192Z"
     },
     {
       "id": "pr-6267-ea2e2bb47d9a-64226230be7a",
