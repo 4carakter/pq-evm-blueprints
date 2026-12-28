@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "EthLib TLS certificate reader accepts an empty subject with no critical subjectAltName (RFC 5280 §4.2.1.6 defect)",
       "targets": "EthLib.Networking.Libp2p.Tls.Certificate EthLib.Networking.Libp2p.Tls.TlsCertError EthLib.Networking.Libp2p.Tls.readCertificate EthLib.Networking.Libp2p.Tls.Certificate.subject EthLib.Networking.Libp2p.Tls.Extension",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6339-15ca70da762b-d899fdebb412.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52230544879",
-      "updatedAt": "2026-12-28T11:36:10.442Z",
+      "updatedAt": "2026-12-28T11:36:19.455Z",
       "commentId": 8114476669,
       "githubAuthorId": 56756534,
       "prCreatedAt": "2026-12-27T07:04:18Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T11:36:19.455Z"
     },
     {
       "id": "pr-6338-d18a6110746f-6a9660954301",
