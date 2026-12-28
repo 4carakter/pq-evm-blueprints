@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "EthLib@e01e5968 builder pending conservation: distinct builders' debt bounded by both queues",
       "targets": "EthLib.Consensus.Preset EthLib.Base.Fork EthLib.Consensus.BeaconState EthLib.Base.Fork.instLE EthLib.Base.Fork.glamsterdam EthLib.Consensus.BuilderIndex EthLib.Consensus.pendingBuilderTotal EthLib.Consensus.BuilderPendingWithdrawal",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6332-171caad0a07a-2e8fcdb17409.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52230544879",
-      "updatedAt": "2026-12-28T10:21:34.853Z",
+      "updatedAt": "2026-12-28T10:21:44.121Z",
       "commentId": 8114783087,
       "githubAuthorId": 96245004,
       "prCreatedAt": "2026-12-27T06:01:19Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T10:21:44.121Z"
     },
     {
       "id": "pr-6329-1428c5ec868a-0333ef2c3d3c",
