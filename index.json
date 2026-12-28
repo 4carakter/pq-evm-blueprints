@@ -14,17 +14,19 @@
       "verification": "verified",
       "title": "EthLib Electra aggregate committee index past the count aliases the next slot, is served by the Beacon API, and fails the block committee check",
       "targets": "EthLib.Consensus.Preset EthLib.Consensus.Config EthLib.Consensus.BeaconState EthLib.Base.Fork.pectra EthLib.Consensus.OptimisticStore EthLib.Consensus.AttestationData EthLib.Consensus.Root EthLib.Consensus.SingleAttestation",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-6335-0082c6f5be9d-03e86d1805a3.json",
       "run": "https://github.com/MuncleUscles/pq-evm-blueprints/actions/runs/52230544879",
-      "updatedAt": "2026-12-28T11:14:56.941Z",
+      "updatedAt": "2026-12-28T11:15:03.238Z",
       "commentId": 8137165362,
       "githubAuthorId": 109879760,
       "prCreatedAt": "2026-12-27T06:27:08Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-28T11:15:03.238Z"
     },
     {
       "id": "pr-6334-de7c8104c770-d32cbcd726a7",
