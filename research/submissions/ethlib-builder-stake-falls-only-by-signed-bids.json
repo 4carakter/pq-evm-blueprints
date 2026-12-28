@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "From Gloas through PQ a builder's stake falls only by old debt and bids that pass its signature check, unless its address asks to exit or it has no PQ key",
+  "claim": "Over pinned EthLib@e01e5968, any config and signature checks, and any preset with a positive payment quorum and at least two slots per epoch, as mainnet and minimal have. BuilderStake.result takes a run (slots with fork upgrades, and signed blocks) from a genesis state to a state x at Gloas or later, and a run from x to a state y at any later point, PQ included. At y the registries of validators and builders hold at most 2^40 entries. At x the entry i of the builder registry is the builder b, which has not begun to exit. Then one of three things holds. (1) Some signed block of the run carries an exit request for this builder that was sent from its own execution address. (2) A slot of the run upgrades the state to PQ, and in the Heze state before the upgrade each PQ registration under the key of the builder, if there is any, names the legacy key of a registered builder, so that none counts. (3) At y the entry i is still this builder: same address, not exiting, and the same key before PQ. Its balance at x plus what is held for it at y is at most its balance at y plus what is held for it at x plus the sum of the values of the bids in the blocks of the run that name it. Here \"held\" is pendingBuilderTotal + lateBidValue: its queued withdrawals, its pending payments, and the reserve for its latest bid. Moreover, for each block of the run whose bid names it with a value above zero, verifyExecutionPayloadBidSignature gives true for that bid on the state before the block, in which the entry i is this builder. So in case (3) its balance falls by no more than old debt and new bids, each new one with a signature that passed the check: no slashing, deposit, request of another address, bid of another builder or upgrade takes more from it.",
+  "novelty": "Known before: what a builder OWES. #1326, and upstream after it (pendingBuilderTotal_add_lateBidValue_processBlock_le), show that one block raises debt plus reserve by at most the bid. Upstream and #506 show that the balance covers the debt. Neither limits what is paid out. #663 adds up all builders inside PQ, so it does not say who pays. #6302 follows an honest bidder through one PQ block, on the premise that no exit names its key. New here: (a) account_processBlock ties the two books. In one block, debt and reserve after it PLUS the entries of the queue that its payload pays are at most debt and reserve before it plus the bid. The upstream proof drops the paid entries; without them no bound on the balance over a chain follows. withdraw shows that the balance falls by exactly these entries. (b) any builder, not only an honest one, before and after PQ. An index can be given to a new builder after an exit, and a deposit or a request can rewrite an entry. parent shows, with no premise on the requests, that the entry keeps its keys and address and loses nothing, unless its own address asked for the exit. (c) the run. walk carries both through any number of slots and blocks and the upgrades to Heze and PQ, and links each bid to a check of its signature under the key that the builder has at that block. The only case in which the upgrade to PQ ends the guarantee is stated from the registrations. The lemmas on the debt are rebuilt from the private ones of upstream and are not claimed as new. Titles of PRs up to #6584 and the claims of merged records were searched on 2026-12-29 for builder balance, debt, bid, stake and withdrawal.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/1326",
+      "relationship": "Merged: before PQ, slots never raise what a builder owes and a block raises it by at most its bid. It bounds the debt, one step at a time; no balance, no run, no signature. The same ledger is a step here, with the paid entries kept."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/663",
+      "relationship": "Merged: when all builder books cross into PQ without loss, and there closing total balance plus payouts equals opening total plus deposits. The sum over all builders, inside PQ; it does not bound one builder. Not used. Merged #506 has solvency at the upgrade to PQ."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/6302",
+      "relationship": "Merged: in one PQ block, an active builder with enough balance that signs a valid bid stays active and solvent, if no exit names its key, and the block succeeds. A success result for one block. Here any builder and any run; that no other address can end it is proved. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/6509",
+      "relationship": "Open: in one block, the closing balances of a builder key plus recorded debits equal the opening ones plus the deposits that count. An equation for one block; it does not tie debits to bids, signatures or a run. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/2847",
+      "relationship": "Merged: the queued builder withdrawals of a chain match the bids of distinct earlier blocks. About the queue; it says itself nothing on the balance of a builder. Merged #5904, on when each entry is paid, is also about the queue. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/6500",
+      "relationship": "Open, by the same contributor: the balance of an exited validator falls only by withdrawals to its address. The same kind of guarantee for validators, with other rules (duties, seats). None of its lemmas are used; open #6377 is the like for validators on duty."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/e01e59681bcd8bafc31f57d379922995829e2a2c/EthLib/Consensus/Proofs/Transition/BuilderDebtGrowth.lean",
+      "relationship": "Used and rebuilt: the account of a builder over slots and one block. Its public block theorem has no term for the entries paid, so its private lemmas are proved again here with that term."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/e01e59681bcd8bafc31f57d379922995829e2a2c/EthLib/Consensus/Proofs/Transition/BuilderDebtWithdrawals.lean",
+      "relationship": "Used: after a full parent the balance falls by what the expected withdrawals take. Its private split of these into queue and sweep is proved again here."
+    }
+  ],
+  "research_direction": "EthLib consensus: what can lower the stake of a builder",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read the proofs of EthLib on builder debt, bids and withdrawals and the credited records on builder payments on 2026-12-28 and 29. They bound what a builder owes; none bounds what leaves its balance over a chain."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-builder-stake-falls-only-by-signed-bids.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/ethlib-builder-stake-falls-only-by-signed-bids.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x3650f0ff52210b9199b7d96e92F9D39F85f415dE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code",
+      "model": "claude-opus-5-6"
+    },
+    "contributions": "The Lean statement and the proof were produced by the claude-opus-5-6 agent in Claude Code; the contributor directed the work."
+  },
+  "limitations": "This follows from the consensus specification that EthLib models. The signature check is the function that the run is given; that nobody can forge a signature is not shown. The bound is one-sided, as deposits can raise the balance. A bid is charged whether or not its payload arrives. In the first two cases nothing is said on the balance at y (the theorem can still be applied to the run up to that step): after an exit the rest goes to the builder by the sweep, which is not part of the statement. A builder registered after x is covered from the state in which it appears. The bound of 2^40 on the two registries is assumed at the end of the run, as in upstream. The debt lemmas are close to upstream. No example run from genesis is constructed."
+}
