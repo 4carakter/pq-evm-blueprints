@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "Exact EthLib eth_capabilities answer fiber: the EthCapabilities object determines head number, head hash and oldest block (formal)",
+  "claim": "Anchored to the pinned EthLib entry point EthLib.Execution.Rpc.capabilitiesJson, with zero self-definitions in the root statement and zero hypotheses. For every two capabilities values: they write the same EthCapabilities JSON object exactly when they are equal, so the answer object determines the head number, the head hash and the oldest served block with no hypothesis on their order or size. A routing or caching consumer holding only the eth_capabilities answer therefore loses nothing of the head and oldest block the node reported.",
+  "novelty": "First exact fiber classification of capabilitiesJson: GitHub search for the function name in pq-evm-blueprints returned only one unrelated closed EIP-3155 PR (#6266) on 2026-12-28, the theorem name and slug returned 0 hits, the slug is free on the research branch (artifacts and submissions both 404), bricks contain no capabilitiesJson, and no upstream theorem mentions capabilitiesJson. Nearest neighbours classify which blocks a node serves from its capabilities range and the Engine exchange-capabilities method, neither of which classifies the eth_capabilities answer object or its fibers.",
+  "prior_art": [
+    {
+      "reference": "EthLib Execution.Proofs.Rpc.Capabilities resolve_number_iff and filterBlocks_pruned_iff at pinned e01e5968",
+      "relationship": "Classify which block numbers resolve and when filter ranges are pruned, in terms of oldestBlock and headNumber. Neither mentions capabilitiesJson nor whether the answer object determines the capabilities."
+    },
+    {
+      "reference": "MuncleUscles/pq-evm-blueprints PR #5631 (closed), pruneAccessLists blast radius naming eth_capabilities",
+      "relationship": "Studies an access-list pruning effect on RPC answers. It does not classify the EthCapabilities object or prove its fibers are singletons."
+    }
+  ],
+  "research_direction": "EthLib eth_capabilities answer object: exact fiber frontier of capabilitiesJson over head number, head hash and oldest served block.",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/e01e59681bcd8bafc31f57d379922995829e2a2c/EthLib/Execution/Rpc/Capabilities.lean",
+        "title": "Exact eth_capabilities answer fiber frontier for pinned EthLib (formal)",
+        "authors": [
+          "ethereum/EthLib contributors"
+        ],
+        "relationship": "Pinned capabilitiesJson definition whose fibers are classified exactly here.",
+        "priority_evidence": "Read at pinned EthLib@e01e5968 and compiled against the pinned checkout with Lean 4.36.0; imported modules EthLib.Execution.Rpc.Capabilities and EthLib.Serialization.Proofs.JsonRpc."
+      }
+    ],
+    "discovery_basis": "On 2026-12-28 swept the blueprints reserve saturation record, dead families and GitHub open/closed PRs across Execution Rpc/Blocks/Network, Engine, Consensus BeaconApi/Keymanager and Networking entry points; capabilitiesJson had no exact-classification neighbour, slug free (404/404), theorem name 0 hits."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-capabilities-json-exact-fiber-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [EthLib.Execution.Rpc.Capabilities, EthLib.Serialization.Proofs.JsonRpc] (pinned EthLib@e01e5968): run lean --trust=0 with pinned oleans on the artifact source with imports prepended, and in wrapped form; both compile exit 0 zero warnings, axioms propext, Classical.choice, Quot.sound only, root constants contain no upstream match_/splitter/_private."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8cF6Aae069f861a1D4F2eAdE2f72297aA6c3B217",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the capabilitiesJson fiber frontier after dedup sweeps and stated and proved the exact single-iff classification in Lean 4.36.0 against pinned EthLib."
+  },
+  "limitations": "Exactness is for the answer object alone: it does not classify which blocks the node serves, the six resource members beyond the state member used to read the oldest block, or the ChainView that produced the capabilities."
+}
