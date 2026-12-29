@@ -49,7 +49,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: MuncleUscles/pnp.fun
-          ref: da044c0f7b80e61da5d03305fd5391083ab82a94
+          ref: 21e342f52b5a8c9f14c94edff15663bc41a33519
           path: protocol
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -125,7 +125,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: MuncleUscles/pnp.fun
-          ref: da044c0f7b80e61da5d03305fd5391083ab82a94
+          ref: 21e342f52b5a8c9f14c94edff15663bc41a33519
           path: protocol
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -149,7 +149,7 @@ jobs:
         timeout-minutes: 90
         run: bash github/hosted-build-full-lean-v7.sh
         env:
-          FULL_LEAN_V7_IMAGE: ${{ vars.FULL_LEAN_V7_IMAGE || '' }}
+          FULL_LEAN_V7_IMAGE: ghcr.io/muncleuscles/open-math-full-lean-v7@sha256:835c210dbfd17dce8da34f575035e56783558edf84f8a96107e1bdb85c873003
       - name: Verify and implement GenLayer's final decision
         id: primary
         if: steps.claim.outputs.comment_id != ''
