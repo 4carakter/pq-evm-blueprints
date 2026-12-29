@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "Three blocks on full parents per complete epoch cap the mainnet builder queue at 32 entries outside the PQ migration epoch and 64 inside",
+  "claim": "BuilderBacklog.result bounds the number of pending builder withdrawals at the end of any EthLib Run on Preset.mainnet. Start at Gloas or later with an empty queue, as supplied by the Gloas upgrade. In each epoch strictly between the first and last epochs, assume the run contains blocks on full parents at three distinct slots. A block qualifies when its bid names the block hash of the latest execution payload bid in its input state. The final queue has at most 32 entries, except when the run crosses into PQ and ends in the configured PQ fork epoch. In that case it has at most 64. In particular, the 32-entry bound holds again at the first slot of the next epoch. The theorem imposes no additional bound on the epoch span of the run and allows crossing Heze and PQ at the same slot. Neither endpoint epoch needs any qualifying blocks.",
+  "novelty": "A service bound for a withdrawal at a given queue position leaves open how large that position can be. Counting each epoch separately also misses the recovery step: three blocks guarantee a net reduction of 42 entries or an empty queue, which need not clear 64. The proof pairs each extra withdrawal at PQ with a distinct position cleared in the first half of the payment window. Blocks preserve those empty positions through bid writes, slashings and votes. If migration adds z entries, the queue starts with at most 32 + z. Three qualifying blocks leave at most z. The next ordinary release adds at most 32 - z because an empty position cannot reach a positive quorum. This restores the ordinary bound without comparing the two quorum thresholds or assuming the queue empties at migration.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/e01e59681bcd8bafc31f57d379922995829e2a2c/SOUNDNESS.md#L13380-L13387",
+      "relationship": "The payment results describe which withdrawals enter the builder queue and why a payment is not released twice. The question here is how many entries can remain in the queue."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/blob/585bc3030b8df1adb29162c9a99b1c092b29498f/research/submissions/gloas-partial-withdrawal-progress.json",
+      "relationship": "Bounds the backlog by the opening size less 14 per matching parent at one fork within one epoch. I prove the block estimate directly for Run steps and bound the opening size across successive epoch transitions and upgrades."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/blob/585bc3030b8df1adb29162c9a99b1c092b29498f/research/submissions/ethlib-builder-withdrawal-queue-drains-in-order.json",
+      "relationship": "Follows existing entries through the queue across forks and bounds service time from position. I used its block decomposition as a guide. The new bound controls total occupancy, including later arrivals, rather than the fate of a given entry."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/e01e59681bcd8bafc31f57d379922995829e2a2c/EthLib/Consensus/Proofs/Transition/Upgrade.lean#L1125-L1135",
+      "relationship": "The Gloas upgrade starts the withdrawal queue empty. The theorem needs no assumption that the separate pending payment window is initially empty."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/e01e59681bcd8bafc31f57d379922995829e2a2c/EthLib/Consensus/Proofs/Transition/BuilderPayments.lean#L47-L105",
+      "relationship": "The ordinary epoch transition appends qualifying withdrawals and shifts the payment window. Its new second half is empty, which confines any immediate PQ settlements to the first half."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/e01e59681bcd8bafc31f57d379922995829e2a2c/EthLib/Consensus/Proofs/Transition/UpgradePq/BuilderPayments.lean#L177-L211",
+      "relationship": "Describes the queue append and payment clearing at PQ. The proof counts the cleared positions that supplied this append and excludes them from the next ordinary release."
+    }
+  ],
+  "research_direction": "EthLib consensus: bound the EIP-7732 builder withdrawal backlog through the PQ key migration.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "I compared the pinned payment release and migration rules with the one-epoch backlog and queue service results at the research base. The new argument tracks positions emptied by migration across the following epoch and proves a single bound by induction on the recorded run. The proof imports only the pinned EthLib library."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-builder-backlog-recovers-after-pq-migration.json",
+    "reproduce": "Run pnp check research/submissions/ethlib-builder-backlog-recovers-after-pq-migration.json --lean with the Policy v7 image."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the recovery argument, formalized it over EthLib runs in Lean and prepared the submission with AI assistance."
+  },
+  "limitations": "The bounds count entries in states of a successful run, not intermediate values inside a block, amounts owed or funds received. The theorem assumes the stated frequency of full parents and does not prove that such blocks occur. It uses the mainnet preset, not a fixed fork schedule. It does not claim that either bound is attained."
+}
