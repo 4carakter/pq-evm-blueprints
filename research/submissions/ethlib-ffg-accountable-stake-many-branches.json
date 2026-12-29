@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "Casper FFG: accountable stake for many distinct checkpoint roots at one epoch",
+  "claim": "ManyBranches.result covers any number n of continuations of a common run from deposit genesis to x. From each terminal view, select the previous justified, current justified or finalized checkpoint. The view can read the last state or take one successful justification and finalization step first. Suppose all selected checkpoints have epoch e and pairwise distinct roots. Let U be the effective stake of the unslashed active keys at x. There is one finite subset of these keys, of stake A at x, such that (2n - 3) * U <= 3 * (n - 1) * A + sum_i D_i. Subtraction is on natural numbers, so for zero or one branch the empty set suffices. With two or more roots the proof derives that e is positive, its first slot can be computed and x is no later than that slot. Each D_i is derivedDrift for tail i through epoch e + 1, charged separately. For every key in the subset, a slashing in a tail names it or two different runs accepted votes for it targeting their respective selected checkpoints. In the latter case isSlashableAttestationData returns true on the pair. With zero drift the inequality gives at least one third of U for two roots, one half for three and five ninths for four.",
+  "novelty": "Two-run lower bounds can count the same keys in every pair. We use two distinct roots to bound the split slot, then count across all branches at once. At epoch zero every selected field would be the genesis checkpoint, since an incoming quorum can only target a positive epoch. Choose one incoming quorum per field. Each target-root read gives a successful first-slot computation. If the shared run had already passed that slot, both reads would trace back to the same root, even if the shared state no longer stored it. Put reference keys named in tail slashings or counted in at least two chosen quorums into one set. For a repeated voter, recover accepted attestation data on the two runs. The roots differ at the same target epoch, so the votes pass the double-vote test. For each quorum i let W_i be the stake at x of its reference voters outside the set. Removing keys already slashed at that call leaves the reference gain unchanged because recent keys are unslashed. Those removed keys have evidence in the tail. Transferring the quorum to the weights at x, including boundary stake, gives 2U <= 3A + 3W_i + D_i. The remaining voter sets are pairwise disjoint, so their total stake is at most U - A. Summing gives the family bound without assuming common voter sets or stable balances.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/e01e59681bcd8bafc31f57d379922995829e2a2c/SOUNDNESS.md#L9150-L9213",
+      "relationship": "Describes direct accountability on two runs, the reference stake, observed drift and the distinction between accepted votes and signatures. The new bound counts distinct keys across all selected roots."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/e01e59681bcd8bafc31f57d379922995829e2a2c/EthLib/Consensus/Proofs/DirectSafety/Safety.lean#L781-L942",
+      "relationship": "accountable_justified_unique_terminal compares two justified fields. We retain its PqUncrossed restriction and also allow finalized fields. The standalone proof uses private at_prefix and at_call to bound drift at a quorum. It does not call EthLib's private view_drift."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/e01e59681bcd8bafc31f57d379922995829e2a2c/EthLib/Consensus/Proofs/DirectSafety/Fields.lean#L1414-L1604",
+      "relationship": "The field lemmas supply the incoming quorum for each non-genesis checkpoint. view_quorum_attestations and view_quorum_count supply accepted votes and the stake bound for that quorum."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/e01e59681bcd8bafc31f57d379922995829e2a2c/EthLib/Consensus/Proofs/DirectSafety/Drift.lean#L24-L67",
+      "relationship": "stateDrift charges twice the loss, once the gain and twice the boundary stake. We sum the observed maxima for the individual tails, not n copies of the largest maximum."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/e01e59681bcd8bafc31f57d379922995829e2a2c/EthLib/Consensus/Proofs/Models/Stake.lean#L117-L324",
+      "relationship": "The weight change lemmas transfer a quorum between stake profiles. Here the reference weights exclude keys slashed by the time of the call, which the proof accounts for separately."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/blob/585bc3030b8df1adb29162c9a99b1c092b29498f/research/submissions/ethlib-ffg-justification-accountability.json",
+      "relationship": "Its two-run intersection uses the same current active set and effective balances. Here each branch can have its own voting set and balances, with a drift charge back to the split."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/blob/585bc3030b8df1adb29162c9a99b1c092b29498f/research/submissions/pq-ffg-accountable-safety.json",
+      "relationship": "This two-run result uses a drift cap and departure bounds for conflicting finalizations. Our premise is distinct roots at one epoch and the bound uses measured drift on each tail."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/blob/585bc3030b8df1adb29162c9a99b1c092b29498f/research/submissions/pq-gasper-accountable-safety-across-upgrade.json",
+      "relationship": "The index-based two-run result permits tails that cross the PQ upgrade. We instead count public keys on uncrossed tails and prove a bound that depends on the number of roots."
+    }
+  ],
+  "research_direction": "EthLib consensus: direct Casper FFG accountability across branches",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The question was how much stake must have evidence when more than two views disagree at one epoch. The counting argument replaces pairwise intersection with a sum over disjoint remaining voter sets. The cited submissions are comparisons, not proof dependencies."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-ffg-accountable-stake-many-branches.json",
+    "reproduce": "Run pnp check research/submissions/ethlib-ffg-accountable-stake-many-branches.json --lean with the Policy v7 image pinned to EthLib e01e59681bcd8bafc31f57d379922995829e2a2c to check ManyBranches.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the many-branch counting argument and its Lean proof with AI assistance, starting from our local prototype. EthLib contributors supplied the transition model, quorum, slashing evidence, drift and stake lemmas. The private prefix induction follows EthLib's definition of observed drift. The timing proof adapts the field and historical root arguments in EthLib's Safety, Fields and ChainRoots files."
+  },
+  "limitations": "Uses the standard DirectSafety.Parameters bundle, including four epochs of root history, without claiming its bounds are minimal. Assumes no LegacyKeyCollision in the shared prefix. As in accountable_justified_unique_terminal, PqUncrossed requires every tail to end before PQ or start at or after PQ. The shared prefix may cross the upgrade. EnoughStake and the terminal view floor require active stake above 1.5 balance increments at the relevant calls after epoch 1 through epoch e + 1. Large drift can leave no positive lower bound. The theorem does not construct reachable EthLib runs with these roots, prove that concrete runs attain the bound or establish who signed the accepted votes. A slashing need only name the key, not change its flag."
+}
