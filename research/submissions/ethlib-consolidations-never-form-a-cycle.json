@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "EthLib validator consolidations have one target per source and never form a cycle across a beacon chain run",
+  "claim": "ConsolidationHistory.result takes any EthLib Run with an empty initial consolidation queue and a positive MIN_VALIDATOR_WITHDRAWABILITY_DELAY. This includes runs from genesis and allows every fork through PQ. Collect the pending consolidations from every state in Run.states, including entries that later leave the queue. For each observed pair of validator indices B to A, the final registry still has a validator at B with an assigned exit epoch. Every observation with source B equals that same pair. There is no path from A back to B using any of the collected pairs, even in an order different from their order of appearance. The path relation includes paths of length zero, so this also excludes self-loops. No queue order, backlog bound or comparison with the delay for unregistered validators is assumed.",
+  "novelty": "A chain B to A to C can span multiple queues. Checking that the endpoints of each entry differ, or that no source repeats within one queue, does not rule out C to B later. The proof keeps one edge per historical source and a natural number rank that increases along every edge. Both endpoints of a new entry must have unset exits. All past sources still have assigned exits, so neither endpoint is a past source. We can record the new edge and raise only the target's rank above the source's rank without breaking any old inequality. This argument works for requests in the block and in the parent payload. An epoch can drop entries without deleting their history. At PQ an exit may fall, but the proof only needs it to stay assigned.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/e01e59681bcd8bafc31f57d379922995829e2a2c/SOUNDNESS.md#L9358-L9361",
+      "relationship": "The stake accounting example moves B's balance twice through A into C. The theorem addresses the shape of such chains, not the bound on transferred balances."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/e01e59681bcd8bafc31f57d379922995829e2a2c/EthLib/Consensus/Transition/Requests.lean#L157-L227",
+      "relationship": "The request checks both exit epochs before it queues a pair. Only the source receives a new exit. The proof uses these checks to extend the historical graph."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/e01e59681bcd8bafc31f57d379922995829e2a2c/EthLib/Consensus/Proofs/Transition/PendingConsolidations.lean#L2475-L2490",
+      "relationship": "Run.pendingConsolidations_apart separates the endpoints of each pending entry from genesis. I use the same file's key lookup argument, queueConsolidation_queued and queue preservation laws to handle paths through past entries."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/e01e59681bcd8bafc31f57d379922995829e2a2c/EthLib/Consensus/Proofs/Transition/ExitStep.lean#L240-L260",
+      "relationship": "Step.loweredLifecycle keeps a set exit assigned across upgrades. This lets the proof remember a source by index even when its entry has gone."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/blob/d89cc7ced442018140ef03e6671d6d9d18aad983/research/submissions/ethlib2060-pq-pending-consolidations.json",
+      "relationship": "Distinct sources in the current queue and preservation over a same-epoch tail do not compare edges that never coexist in a queue."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/blob/d89cc7ced442018140ef03e6671d6d9d18aad983/research/submissions/pq-consolidation-queue-ordered-across-pq.json",
+      "relationship": "This orders pending sources by exit and withdrawal epochs across PQ. The rank here orders the source and target of each transfer, independently of exit times."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/blob/d89cc7ced442018140ef03e6671d6d9d18aad983/research/submissions/pq-consolidation-prefix-ledger.json",
+      "relationship": "This computes the balances and queue suffix for one pass at PQ. The new result keeps the removed pairs in the relation for the entire run."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/blob/d89cc7ced442018140ef03e6671d6d9d18aad983/research/submissions/consolidation-request-replay-frontier.json",
+      "relationship": "Immediate replay of the same request leaves the successor unchanged. Here a different request cannot redirect an earlier source or close a cycle after intervening blocks and upgrades."
+    }
+  ],
+  "research_direction": "EthLib consensus: validator exit and stake transfer invariants across beacon chain runs through PQ",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The chained transfer in the stake accounting example raises a question about entries that leave the queue. I tracked the union of the queues and used the two exit checks to order that union without assuming an order on request times."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-consolidations-never-form-a-cycle.json",
+    "reproduce": "Run pnp check research/submissions/ethlib-consolidations-never-form-a-cycle.json --lean with the Policy v7 image for EthLib at e01e59681bcd8bafc31f57d379922995829e2a2c. The theorem is ConsolidationHistory.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the historical graph invariant, proved preservation across the two request routes and slot steps, and checked the Lean proof with AI assistance."
+  },
+  "limitations": "The result concerns validator indices in queues at run states, not keys, amounts or eventual payment. Multiple states can show the same entry. A pass may discard a slashed source without moving stake. The empty start excludes arbitrary inherited edges, and the positive delay prevents a successful checked addition from leaving the exit at FAR_FUTURE_EPOCH."
+}
