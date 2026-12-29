@@ -3,7 +3,7 @@
   "problem": "pq-evm-blueprints",
   "repository": "MuncleUscles/pq-evm-blueprints",
   "branch": "research",
-  "objective": "Formal verification and bug-hunting over ethereum/EthLib@e01e5968 (pq branch) and the pinned Wave 2 Policy v7 stack with ethlibLint: true (zero wrapper structs, normative EIP/RFC/FIPS citations only, zero consensus-specs/execution-specs/pyspec names or links). (1) #1 PRIORITY (high credit): repo-wide bug-hunting across EthLib.* — kernel-checked structural, cross-function, soundness, dead-code (#3635), spec-mismatch, and verifier bugs at top-level CL/EL/EVM/PeerDAS entry points under valid caller preconditions (concrete existential witness), plus parallel SOUNDNESS.md characterizations. Real spec bug bar: unspecified protocol/RPC edge cases matching geth/reth or SOUNDNESS.md design notes do NOT qualify for significance = 2..3; require a cited normative EIP/RFC/fixture or internal soundness contradiction. (2) #2 PRIORITY: upstream-ready CL (#5566/#2060 leanXMSS, aggregation, EIP-8483), EL Hegota (#5604 EIP-8141/8151/8298), PeerDAS (EIP-8479), and EVM bytecode refinement in EthLib house style (one statement/fact, private helpers, named struct fields, <=4-line docstrings, no KATs). JURY REJECTIONS (accept: false): (a) inline lambda or unproved magic-number fake specs; (b) different-by-design or lossy-by-design pairs without a shared normative contract; (c) stripped helper preconditions without top-level reachability, documented scope boundaries, summary-only (>32,768 B) bug bundles hiding the witness, known exemplars (#6386,#6390,#6399,#6588,#1344,#6339,#6587,#6589) or open EthLib PRs/issues, and duplicate claims (one root defect = one award); (d) automation gate: if intake_automation closed a positive helper or routine restatement, reject, whereas genuine upstream defects must NOT be penalized; (e) sibling-track topics (standalone leanVM, OTS/SPHINCS-/XMSS combinatorics, Keccak gates) or vacuous collision disjuncts.",
+  "objective": "Formal verification and bug-hunting over ethereum/EthLib@ffee2219 (pq branch) and the pinned Wave 2 Policy v7 stack with ethlibLint: true (zero wrapper structs, normative EIP/RFC/FIPS citations only, zero consensus-specs/execution-specs/pyspec names or links). (1) #1 PRIORITY (high credit): repo-wide bug-hunting across EthLib.* — kernel-checked structural, cross-function, soundness, dead-code (#3635), spec-mismatch, and verifier bugs at top-level CL/EL/EVM/PeerDAS entry points under valid caller preconditions (concrete existential witness), plus parallel SOUNDNESS.md characterizations. Real spec bug bar: unspecified protocol/RPC edge cases matching geth/reth or SOUNDNESS.md design notes do NOT qualify for significance = 2..3; require a cited normative EIP/RFC/fixture or internal soundness contradiction. (2) #2 PRIORITY: upstream-ready CL (#5566/#2060 leanXMSS, aggregation, EIP-8483), EL Hegota (#5604 EIP-8141/8151/8298), PeerDAS (EIP-8479), and EVM bytecode refinement in EthLib house style (one statement/fact, private helpers, named struct fields, <=4-line docstrings, no KATs). JURY REJECTIONS (accept: false): (a) inline lambda or unproved magic-number fake specs; (b) different-by-design or lossy-by-design pairs without a shared normative contract; (c) stripped helper preconditions without top-level reachability, documented scope boundaries, summary-only (>32,768 B) bug bundles hiding the witness, known exemplars (#6386,#6390,#6399,#6588,#1344,#6339,#6587,#6589) or open EthLib PRs/issues, and duplicate claims (one root defect = one award); (d) automation gate: if intake_automation closed a positive helper or routine restatement, reject, whereas genuine upstream defects must NOT be penalized; (e) sibling-track topics (standalone leanVM, OTS/SPHINCS-/XMSS combinatorics, Keccak gates) or vacuous collision disjuncts.",
   "toolchain": "lean4:4.36.0",
   "allowed_axioms": [
     "propext",
@@ -11,7 +11,7 @@
     "Quot.sound"
   ],
   "admission": "open",
-  "notes": "The isolated Lean 4.36.0, Mathlib (fc4f59e577fe), and reviewed Wave 2 8-library Policy v7 verifier (EthLib@e01e5968, LeanVM@9e2be15f, CompPoly, VCVio, QuantumFoundations, PolyFun, OptimalOTS, RiscvZkvm) enforces ethlibLint: true, allowResearchNotes: false, noSelfDefsInStatement: true, and baselineOnlyStatement: true across six independent proof checkers (leanchecker, leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron). GenLayer decides relevance, upstream EthLib@pq readiness, attribution, and nontransferable research credit under this objective, with deterministic statement_hash Milestone Jackpot bonuses routed automatically on-chain via ResearchV6.",
+  "notes": "The isolated Lean 4.36.0, Mathlib (fc4f59e577fe), and reviewed Wave 2 8-library Policy v7 verifier (EthLib@ffee2219, LeanVM@9e2be15f, CompPoly, VCVio, QuantumFoundations, PolyFun, OptimalOTS, RiscvZkvm) enforces ethlibLint: true, allowResearchNotes: false, noSelfDefsInStatement: true, and baselineOnlyStatement: true across six independent proof checkers (leanchecker, leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron). GenLayer decides relevance, upstream EthLib@pq readiness, attribution, and nontransferable research credit under this objective, with deterministic statement_hash Milestone Jackpot bonuses routed automatically on-chain via ResearchV6.",
   "mathlib": {
     "repository": "leanprover-community/mathlib4",
     "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
@@ -20,7 +20,7 @@
     {
       "prefix": "EthLib",
       "repository": "ethereum/EthLib",
-      "commit": "e01e59681bcd8bafc31f57d379922995829e2a2c"
+      "commit": "ffee2219818fbdc0d74e95989ac0fa97f3c796eb"
     },
     {
       "prefix": "VCVio",
@@ -58,7 +58,7 @@
       "commit": "b878729f3e58629819283635240d021b5f6c21ac"
     }
   ],
-  "image": "ghcr.io/muncleuscles/open-math-full-lean-v7@sha256:25ea569acb06a5aa50d75a95fd838f7f98125c736376414c64d0ecba7d9be406",
+  "image": "ghcr.io/muncleuscles/open-math-full-lean-v7@sha256:835c210dbfd17dce8da34f575035e56783558edf84f8a96107e1bdb85c873003",
   "ethlibLint": true,
   "allowResearchNotes": false,
   "noSelfDefsInStatement": true,
