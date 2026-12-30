@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "Beacon API aggregation subnets: exact error, value, membership, length and append frontier",
+  "claim": "CandidatePreparation.aggregationSubnets_exact_frontier, Lean 4.36 over EthLib@ffee2219 BeaconApi.Preparation: for every preset, config and subscription list, aggregationSubnets (1) equals the fixed code-400 ErrorMessage iff some entry (aggregator or not) has an uncomputable subnet; (2) succeeds iff every entry subnet computes; (3) on success equals exactly the filterMap of aggregator entries to (subnet, slot) pairs, preserving order and duplicates; (4) its length equals the number of aggregator entries; (5) a pair is in the output iff some aggregator entry computes to that subnet at that slot; (6) success on two lists composes to success on their append with concatenated output.",
+  "novelty": "Upstream Proofs/BeaconApi/Preparation proves fee-recipient, registration-drop, custody and sync-duty facts but no theorem about aggregationSubnets. Exact-name sweep 2026-12-30: 0 credited slugs and 0 open PRs in the 1,750-slug/786-PR snapshot name aggregationSubnets; closed neighbours #4446 (dead-entry gating), #5394 (subnet responses/custody), #5958 (gating/seat refusal) are not in the credited slug list and, by title, address gating rather than the complete value/membership/length/append classification proved here. The non-aggregator poisoning and duplicate preservation are stated as exact iff/value laws, not examples.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/4446",
+      "relationship": "Closed PR, exact dead-entry frontier of Beacon API preparation (non-aggregator/expired gating). Not in credited slug snapshot. This bundle proves the full aggregationSubnets value, membership, length and append laws beyond gating."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/5394",
+      "relationship": "Closed PR on Beacon API subscriptions subnet responses and custody. Not in credited slug snapshot; custody is upstream-proved, this bundle classifies aggregationSubnets output exactly."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/5958",
+      "relationship": "Closed PR on beacon subscription gating and sync seat refusal order. Not in credited slug snapshot; refusal order differs from the iff/value classification here."
+    },
+    {
+      "reference": "ethereum/EthLib@ffee2219818fbdc0d74e95989ac0fa97f3c796eb EthLib/Consensus/Proofs/BeaconApi/Preparation.lean",
+      "relationship": "Upstream proofs for fee recipients, registrations, custody, sync duties; no aggregationSubnets theorem. This result is the missing companion characterization."
+    }
+  ],
+  "research_direction": "EthLib Beacon API duty-preparation exact characterizations (SOUNDNESS.md companion laws).",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/beacon-APIs/blob/0145e001d497de23313ea9263469f43077067afd/apis/validator/beacon_committee_subscriptions.yaml",
+        "title": "Beacon committee subscriptions API",
+        "authors": [
+          "ethereum/beacon-APIs"
+        ],
+        "relationship": "Normative endpoint whose aggregator subnet subscription duty aggregationSubnets models.",
+        "priority_evidence": "Pinned baseline source consulted directly at the stated revision during candidate construction on 2026-12-30; upstream Proofs/Preparation contains no theorem on aggregationSubnets."
+      },
+      {
+        "reference": "https://github.com/ethereum/EthLib/tree/ffee2219818fbdc0d74e95989ac0fa97f3c796eb",
+        "title": "EthLib BeaconApi Preparation",
+        "authors": [
+          "ethereum/EthLib"
+        ],
+        "relationship": "Pinned baseline definitions characterized: BeaconCommitteeSubscription.subnet and aggregationSubnets.",
+        "priority_evidence": "Pinned baseline source consulted directly at the stated revision during candidate construction on 2026-12-30; upstream Proofs/Preparation contains no theorem on aggregationSubnets."
+      }
+    ],
+    "discovery_basis": "Characterization derived by reading pinned EthLib@ffee2219 BeaconApi Preparation definitions and probing aggregationSubnets by execution; duplicate sweep over 1,750 credited slugs and 786 open PRs found no exact-name hit, with closed neighbouring PRs disclosed in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-beacon-api-aggregation-subnets-exact-frontier.json",
+    "reproduce": "Run pnp check on this submission with track-pinned tools; locally Lean 4.36.0 --trust=0 on the artifact source (import EthLib.Consensus.BeaconApi.Preparation, EthLib@ffee2219 + leanVM@9e2be15f oleans) exits 0, axioms [propext, Classical.choice, Quot.sound], triviality audit 0/6 parts closed by the 7 probe tactics."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xcc6Eae54f0E4900500188c7f822df693e49F136a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent work: duplicate/neighbour sweep, exact frontier formulation, Lean 4.36 proof with baseline-only statement, triviality audit."
+  },
+  "limitations": "Characterization, not a defect claim: non-aggregator poisoning and duplicate preservation may be read as documented design (node searches peers for every entry; output is a list, not a set), so merit/novelty rejection is the principal risk, as with closed neighbours #4446/#5394/#5958. Statement quantifies over the pinned EthLib subnet function; no claim about gossip topic validity of the computed subnet."
+}
