@@ -1,0 +1,88 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "On mainnet a sync committee message that one honest node accepts is never rejected by another, even when their heads are on different branches",
+  "claim": "Over pinned EthLib ffee2219818fbdc0d74e95989ac0fa97f3c796eb, SyncVoteForwarded.result proves the following. A node passes on a sync committee message only after the topic rules (validateSyncCommitteeMessage) accept it, and a contribution only after validateContributionAndProof accepts it. The next node runs the same rules on its own store, and if it rejects, it penalizes the sender. Both rules read the sync committee, the registry and the signing domain from the head state of the node, so two nodes with heads on different branches read them from different states. This theorem takes an execution of the network model in which each honest node starts from the store of one anchor, on mainnet, at each fork from Altair and before PQ. Suppose that the chains of the heads of two honest nodes share a block, and that the slot after the message is in the sync committee period of the state of that block or in the next one. Then a message that one node accepts on a subnet is not rejected by the other on that subnet, and a contribution that one node accepts is not rejected by the other, for any reason, with any seen messages and any clocks; or two honest nodes hold different blocks under one root, a collision of the hash.",
+  "novelty": "The new result is the agreement of two honest nodes on the outcome of the two topics. It rests on the fact that two branches agree on who signs for a slot; an open submission (6424) shows a form of this fact for the answers of the duties endpoint, and here it is proved for the reads of the topic rules, between the head states of two stores. From the shared block on, each slot and each block of both branches is followed: within the period both committees stay, and at its end the next one becomes the current one. So whether a head reads its current or its next committee, it reads one of the two committees of the shared state, and both heads read the same one. The second step is the index: the message names its validator by the index in the registry, and the registries of the branches can differ after the split. The keys of the registry are distinct along a chain from genesis, and each member of the committee was in the registry of the shared state, so the index of an accepted sender is an index of the shared registry, with the same key on the other branch. The fork versions and the genesis root are equal too, so each signature gets one answer. No finality is needed. The library states committee equality along one chain only, not between two branches, and has no theorem that compares the outcome of a sync committee topic on two nodes.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/2079",
+      "relationship": "Open: writes out the order of the checks of the two sync committee topics on one store. It compares no two nodes and no two states, and says nothing about whether another node gives the same answer."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/4578",
+      "relationship": "Open: describes which later contributions are masked after a contribution is recorded as seen. That concerns the ignore outcome on one node; here the subject is the reject outcome on another node."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/6424",
+      "relationship": "Open: from one state, the answer of the sync duties endpoint is the same at each later state of a run, so on each branch. It already gives that the committee and the known indices do not depend on the branch. It concerns duty answers and states; it has no stores, heads, signatures, topic rules or honest nodes, and no outcome of a check on a second node, which is the subject here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/5716",
+      "relationship": "Merged: two honest stores read one state for a vote and one checkpoint block. It is about attestations and reads by block root; the sync committee topics read the head state, which differs between the nodes here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/6489",
+      "relationship": "Open, by the same author: a node never rejects on the topic of blocks a block that its own handler accepts. It concerns blocks, one store and the key of the proposer; here the subject is the sync committee and two nodes."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/ffee2219818fbdc0d74e95989ac0fa97f3c796eb/EthLib/Consensus/Proofs/Transition/SyncCommitteeProvenance.lean",
+      "relationship": "States that the current committee follows the periods along one run, and that its keys are in the registry. The proof here follows its private lemmas on steps, cut to the two committees, and adds the next committee, the two branches and the index."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/ffee2219818fbdc0d74e95989ac0fa97f3c796eb/EthLib/Consensus/Proofs/Gossip/SyncCommittee.lean",
+      "relationship": "States facts on the checks of the two topics at one store, such as which of the two committees serves a period. It relates no two stores and no two head states."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/ffee2219818fbdc0d74e95989ac0fa97f3c796eb/EthLib/Consensus/Proofs/ForkChoice/BlockAgreement.lean",
+      "relationship": "Shows that honest stores agree on the blocks and the states they share, or collide on a root. It is used here for the state of the shared block and gives the second case of the conclusion."
+    }
+  ],
+  "research_direction": "Agreement of the sync committee topic rules between two honest nodes with different heads",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "priority_evidence": "Searched the open, merged and closed track pull requests on 2026-12-28 for validateSyncCommitteeMessage, validateContributionAndProof, sync committee message, sync contribution, sync duty, SyncCommittee gossip and honest node rejects, and the titles of the 60 newest ones for sync, gossip and reject; the nearest are listed in the prior art.",
+        "reference": "https://github.com/ethereum/EthLib/blob/ffee2219818fbdc0d74e95989ac0fa97f3c796eb/EthLib/Consensus/Gossip/SyncCommittee.lean",
+        "title": "EthLib, the topic rules of the sync committee",
+        "authors": [
+          "ethereum/EthLib contributors"
+        ],
+        "relationship": "Defines validateSyncCommitteeMessage and validateContributionAndProof, which read the committee, the registry and the domain from the head state."
+      },
+      {
+        "priority_evidence": "Searched the open, merged and closed track pull requests on 2026-12-28 for validateSyncCommitteeMessage, validateContributionAndProof, sync committee message, sync contribution, sync duty, SyncCommittee gossip and honest node rejects, and the titles of the 60 newest ones for sync, gossip and reject; the nearest are listed in the prior art.",
+        "reference": "https://github.com/ethereum/EthLib/blob/ffee2219818fbdc0d74e95989ac0fa97f3c796eb/EthLib/Consensus/Proofs/ForkChoice/HonestDuties.lean",
+        "title": "EthLib, the network model of honest validators",
+        "authors": [
+          "ethereum/EthLib contributors"
+        ],
+        "relationship": "Defines the execution of honest nodes that the theorem is about."
+      },
+      {
+        "priority_evidence": "Searched the open, merged and closed track pull requests on 2026-12-28 for validateSyncCommitteeMessage, validateContributionAndProof, sync committee message, sync contribution, sync duty, SyncCommittee gossip and honest node rejects, and the titles of the 60 newest ones for sync, gossip and reject; the nearest are listed in the prior art.",
+        "reference": "https://github.com/ethereum/EthLib/blob/ffee2219818fbdc0d74e95989ac0fa97f3c796eb/EthLib/Consensus/Proofs/Transition/SyncCommitteeProvenance.lean",
+        "title": "EthLib, sync committees along a run",
+        "authors": [
+          "ethereum/EthLib contributors"
+        ],
+        "relationship": "Source of the step lemmas on the two committees that the proof follows, and of the fact that committee keys are in the registry."
+      }
+    ],
+    "discovery_basis": "Searched the open, merged and closed track pull requests on 2026-12-28 for validateSyncCommitteeMessage, validateContributionAndProof, sync committee message, sync contribution, sync duty, SyncCommittee gossip and honest node rejects, and the titles of the 60 newest ones for sync, gossip and reject; the nearest are listed in the prior art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-a-sync-vote-one-honest-node-accepts-none-rejects.json",
+    "reproduce": "Run pnp check research/submissions/ethlib-a-sync-vote-one-honest-node-accepts-none-rejects.json --lean at the declared track pin."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC5Dcc18f5b320CBc9873c01Ba3df2876690D002C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Submitted by JspIIV; compiled with Lean 4.36.0, axioms checked."
+  },
+  "limitations": "The preset and the configuration are those of mainnet, the signature checks are the BLS ones, and the chain is within one fork from Altair and before PQ. The anchor state comes from a genesis built from deposits by a run, the anchor block is not after its state, and no upgrade is due at a state that the sender holds. Both nodes have a head, and the chains of the two heads reach one shared block; the theorem takes this block as given and does not prove that the heads split recently. The period of the slot after the message is at most one after the period of the state of the shared block, so a split that is older than one to two periods is not covered. The second case of the conclusion names two different blocks under one root and is not bounded in probability. The theorem excludes the outcome reject only: the receiver can still ignore a message, for example when it has seen one of the validator for the slot, or when its clock is in another slot, and it can fail with an error when a read of its store fails. Part of the source follows private lemmas of the library on the steps of the chain, since they cannot be imported."
+}
