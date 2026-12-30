@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "EthLib req/resp goodbye reason code exact fiber: two generic preimages per code, a named one exactly at 1, 2, 3",
+  "claim": "One theorem, Contribution.goodbye_reason_code_fiber_exact, over the pinned EthLib req/resp goodbye reason codec (GoodbyeReason.ofCode and GoodbyeReason.toCode in EthLib.Consensus.ReqResp.Messages) gives its exact fiber and image classification. For every 64-bit code: decoding then re-encoding returns the code, so ofCode is injective; the reasons encoding to that code are exactly reserved code and other code, plus clientShutDown exactly when the code is 1, irrelevantNetwork exactly when it is 2, and faultOrError exactly when it is 3, so every code has exactly two generic preimages and a third named preimage exactly at 1, 2 and 3; and the representative ofCode picks is reserved code exactly for codes 4 to 127, other code exactly for code 0 and codes from 128 on, and the named reason exactly at its code. The reserved/other boundary at 127/128 and the unassigned code 0 are sharp.",
+  "novelty": "Upstream EthLib.Consensus.Proofs.ReqResp.Messages proves only toCode_ofCode, the round trip. It does not classify the fibers of toCode, prove ofCode injective, or state which representative ofCode picks on each code range. GitHub search in MuncleUscles/pq-evm-blueprints for GoodbyeReason.ofCode and for GoodbyeReason.toCode each returned 0 hits. This is the complete exact frontier of the goodbye code codec: how many reasons carry each wire code, which ones they are, and where the reserved range ends and client-specific codes begin.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/e01e59681bcd8bafc31f57d379922995829e2a2c/EthLib/Consensus/ReqResp/Messages.lean",
+      "relationship": "Defines the pinned GoodbyeReason, ofCode and toCode whose exact fiber and image classification is proved here; the definitions are identical at the verifier pin and at local ethlib-root 102cfcdc."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/e01e59681bcd8bafc31f57d379922995829e2a2c/EthLib/Consensus/Proofs/ReqResp/Messages.lean",
+      "relationship": "Upstream GoodbyeReason.toCode_ofCode: the round trip only. Distinct: this adds injectivity of ofCode, the exact preimage set of every code under toCode, and the reserved/other/named representative classification with sharp 127/128 boundary."
+    }
+  ],
+  "research_direction": "Exact req/resp goodbye reason code codec: fiber size, named codes and reserved range boundary",
+  "provenance": {
+    "discovery_basis": "Read EthLib Consensus.ReqResp.Messages at local ethlib-root 102cfcdc; git show at verifier pin e01e59681bcd8bafc31f57d379922995829e2a2c gives identical GoodbyeReason, ofCode and toCode definitions. GitHub search in MuncleUscles/pq-evm-blueprints: GoodbyeReason.ofCode 0 hits, GoodbyeReason.toCode 0 hits. Upstream Proofs.ReqResp.Messages proves only the toCode_ofCode round trip.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "EthLib contributors"
+        ],
+        "priority_evidence": "EthLib/Consensus/ReqResp/Messages.lean defines GoodbyeReason with named reasons for codes 1, 2, 3, reserved codes 4 to 127, and other codes 0 and from 128; ofCode and toCode are identical at local 102cfcdca98a8fd0979a0ca5d354147007f1ec96 and verifier pin e01e59681bcd8bafc31f57d379922995829e2a2c (verified by git show).",
+        "reference": "https://github.com/ethereum/EthLib/blob/e01e59681bcd8bafc31f57d379922995829e2a2c/EthLib/Consensus/ReqResp/Messages.lean",
+        "relationship": "Defines the pinned GoodbyeReason codec whose exact fiber and representative classification is proved here.",
+        "title": "Messages.lean"
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-goodbye-reason-code-fiber-exact.json",
+    "reproduce": "With Lean 4.36.0 and EthLib at 102cfcdca98a8fd0979a0ca5d354147007f1ec96 (GoodbyeReason, ofCode and toCode definitions identical at verifier pin e01e5968), compile the bundle source with the listed import (lake env lean --trust=0); it checks with exit code 0, no sorry, and #print axioms Contribution.goodbye_reason_code_fiber_exact gives exactly propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x0d6979c704E3DAC45dd459dF5Dc56ab6c18c1Ed2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "I searched GitHub PRs in MuncleUscles/pq-evm-blueprints for GoodbyeReason.ofCode and GoodbyeReason.toCode (0 hits each). I read EthLib Consensus.ReqResp.Messages at the local ethlib-root and verified the GoodbyeReason, ofCode and toCode definitions are identical at verifier pin e01e5968 (git show). Upstream EthLib.Consensus.Proofs.ReqResp.Messages proves only the toCode_ofCode round trip. I proved injectivity of ofCode, the exact preimage set of every code under toCode (the two generic reasons, plus a named reason exactly at codes 1, 2 and 3), and the representative classification (reserved exactly on 4 to 127, other exactly at 0 and from 128, named exactly at its code), and verified locally with lake env lean --trust=0 (exit 0, axioms exactly propext, Classical.choice, Quot.sound)."
+  },
+  "limitations": "This is about the pinned EthLib GoodbyeReason codec exactly as stated: which reasons carry each 64-bit goodbye code and which representative decoding picks. The generic reserved and other constructors accept any code as a value, which is exactly why every code has two generic preimages; decoding never produces reserved outside 4 to 127 or other inside 1 to 127. It does not classify goodbye message framing, SSZ encoding, or peer disconnect policy around the codec. Pin note: the definitions are identical between local ethlib-root 102cfcdc and verifier pin e01e5968."
+}
