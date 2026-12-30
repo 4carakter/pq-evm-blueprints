@@ -1,0 +1,86 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "Nobody can edit the records of a contract from outside: over any run of blocks a storage slot changes only by an SSTORE of a run at that contract",
+  "claim": "Over pinned EthLib ffee2219818fbdc0d74e95989ac0fa97f3c796eb, OwnStorage.result proves the following. Take a chain, any run of blocks that EthLib's stateTransition accepts, from Dencun to before Hegota, any contract that holds a real code before them, whose hash no other code shares, and any slot of its storage. Then either the slot holds the same word after all the blocks as before them, or there is a block before which it still does, and in that block a frame writes it. That frame belongs to a transaction of the block, run where the block runs it, or to one of the system calls of the block. It runs at the address of the contract, its next instruction is an SSTORE, and that step changes the word of this very slot. If moreover the code has no CALLCODE and no DELEGATECALL byte, that frame runs exactly the code of the contract.",
+  "novelty": "EthLib keeps an invariant of the storage of a contract through blocks when a proof about the code is given, and shows that a transaction with no frame at an address keeps or wipes its storage. Neither says, for a contract with any code and with no proof about it, which step changed a slot. New here: every instruction but SSTORE leaves each slot of every contract as it is, creations, calls, SELFDESTRUCT and rollbacks included; so a run in which no reached frame of the contract changes the slot leaves it as it is, by induction over the certificate of the run. The slot is also shown never to be wiped: no creation, no deletion and no authorization can hit an account with a real code. The result names the frame in the run that the block performs, its instruction and the code that it runs, and is carried through the first frame, the fees, the deletions, the system calls, the withdrawals and the chain.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/6317",
+      "relationship": "Open, by the same author: the ether of a contract falls only if a run at it sends it. It is about the balance and says that it leaves tokens out, as they are storage. This is the storage half; the induction on the code of the contract is shared, the step analysis of storage is new."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/6314",
+      "relationship": "Open, by the same author: a log that names a contract was written by a run of it. A log is a report; this is about the stored word itself, over a run of blocks."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/6357",
+      "relationship": "Open, by the same author: nobody can take your WETH, by a proof about the deployed code of that one contract. Here the contract and its code are arbitrary and no proof about the code is needed, but the result says who writes, not what is written."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/5181",
+      "relationship": "Merged: ether is locked in a contract whose code has no call, create or SELFDESTRUCT byte. It treats the balance, for such codes only, and says nothing of storage."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/5808",
+      "relationship": "Merged, by the same author: the code of an account changes only by an authorization that it signed. It treats the code and not the storage. Its rules on the code hash are adapted here."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/ffee2219818fbdc0d74e95989ac0fa97f3c796eb/EthLib/Execution/Proofs/Blocks/StorageInvariant.lean",
+      "relationship": "Keeps an invariant of the storage of a contract over blocks, if every call that runs its code keeps it. That needs a proof for each code, and names no frame. Its lemmas on changes at other accounts are used here."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/ffee2219818fbdc0d74e95989ac0fa97f3c796eb/EthLib/Execution/Proofs/Transactions/StorageAt.lean",
+      "relationship": "A transaction with no frame at an address keeps its storage, or wipes it and leaves the account empty. It says nothing once a frame runs there, which is the usual case, and stops at one transaction."
+    }
+  ],
+  "research_direction": "Lets holders of tokens and users of any contract know that only a run of that contract can change what it has recorded about them.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "priority_evidence": "Searched the open, merged and closed track pull requests on 2026-12-27 for storage slot, own storage, SSTORE, token balance, storage of an account, StorageInvariant, goodAt and keepsAt, and the storage theorems of EthLib. The hits treat gas prices of SSTORE, state sync, fixed contracts or the balance; none says which step changes a slot of an arbitrary contract.",
+        "reference": "https://eips.ethereum.org/EIPS/eip-6780",
+        "title": "EIP-6780: SELFDESTRUCT only in same transaction",
+        "authors": [
+          "Guillaume Ballet",
+          "Vitalik Buterin",
+          "Dankrad Feist"
+        ],
+        "relationship": "Gives the SELFDESTRUCT rule from Dencun on: only an account created in the same transaction is deleted, so the storage of an older contract is never wiped."
+      },
+      {
+        "priority_evidence": "Searched the open, merged and closed track pull requests on 2026-12-27 for storage slot, own storage, SSTORE, token balance, storage of an account, StorageInvariant, goodAt and keepsAt, and the storage theorems of EthLib. The hits treat gas prices of SSTORE, state sync, fixed contracts or the balance; none says which step changes a slot of an arbitrary contract.",
+        "reference": "https://github.com/ethereum/EthLib/blob/ffee2219818fbdc0d74e95989ac0fa97f3c796eb/EthLib/Execution/Evm/Instructions/Storage.lean",
+        "title": "EthLib, the storage instructions",
+        "authors": [
+          "ethereum/EthLib contributors"
+        ],
+        "relationship": "Defines SSTORE, the one instruction that writes storage, by which the theorem says that a frame writes the slot."
+      },
+      {
+        "priority_evidence": "Searched the open, merged and closed track pull requests on 2026-12-27 for storage slot, own storage, SSTORE, token balance, storage of an account, StorageInvariant, goodAt and keepsAt, and the storage theorems of EthLib. The hits treat gas prices of SSTORE, state sync, fixed contracts or the balance; none says which step changes a slot of an arbitrary contract.",
+        "reference": "https://github.com/ethereum/EthLib/blob/ffee2219818fbdc0d74e95989ac0fa97f3c796eb/EthLib/Execution/Proofs/Evm/Call/BurnRun.lean",
+        "title": "EthLib, certified runs and reached frames",
+        "authors": [
+          "ethereum/EthLib contributors"
+        ],
+        "relationship": "Gives RunBurns and RunReaches, the certificate of a run and the frames that it reaches, on which the proof goes by induction."
+      }
+    ],
+    "discovery_basis": "Searched the open, merged and closed track pull requests on 2026-12-27 for storage slot, own storage, SSTORE, token balance, storage of an account, StorageInvariant, goodAt and keepsAt, and the storage theorems of EthLib. The hits treat gas prices of SSTORE, state sync, fixed contracts or the balance; none says which step changes a slot of an arbitrary contract."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-contract-storage-changes-only-by-its-own-run.json",
+    "reproduce": "Run pnp check research/submissions/ethlib-contract-storage-changes-only-by-its-own-run.json --lean at the declared track pin."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC5Dcc18f5b320CBc9873c01Ba3df2876690D002C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Submitted by JspIIV; compiled with Lean 4.36.0, axioms checked."
+  },
+  "limitations": "From Dencun to before Hegota, so frame transactions are not covered. The part on the code asks that the code has no CALLCODE and no DELEGATECALL byte at any position, data bytes included. A proxy, or a contract that calls a library by DELEGATECALL, gets only the first part: a frame at its address wrote the slot, with borrowed code perhaps. The code must not be empty nor an EIP-7702 delegation, the state must keep it under its own hash, and no other code may have that hash, which is the usual premise on Keccak-256. The slot is compared at the ends of blocks, so a change undone within one block is not reported. The theorem gives one frame that changes the slot; it does not state that this frame was not rolled back later, nor that its word is the last one, nor that the owner of a balance agreed: a contract with a faulty code can still write what it should not."
+}
