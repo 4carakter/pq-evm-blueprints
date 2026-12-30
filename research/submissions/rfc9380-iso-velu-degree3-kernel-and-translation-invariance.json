@@ -1,0 +1,68 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "RFC 9380 Appendix E.3 3-Isogeny Velu Structure, Order-3 Kernel, and 3-to-1 Fiber",
+  "claim": "Proves over any field of characteristic Rfc9380Iso.p with I^2 = -1 and xk = -6 + 6*I that any kernel point K = (xk, y0) with y0^2 = 4*(1+I) (y0 != 0) has doubling x-coordinate x(2*K) = xk (order 3) and maps to none, and that for every affine point P = (x, y) on E' with x != xk the translates P + K and P - K have identical isoMap images to P and form the exact 3-element x-coordinate fiber.",
+  "novelty": "Closes the explicit degree-3 and kernel-invariance gap noted in SOUNDNESS.md:720 and Rfc9380Iso.lean:22 by proving the order-3 kernel (using the Velu 3-isogeny identities internally), kernel-translation invariance, and exact 3-to-1 x-coordinate fiber.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/e01e59681bcd8bafc31f57d379922995829e2a2c/EthLib/Cryptography/Proofs/Models/Rfc9380Iso.lean",
+      "relationship": "Proves curve landing and pole characterization while explicitly noting no theorem shows degree 3 or group-homomorphism properties."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/e01e5968/SOUNDNESS.md",
+      "relationship": "Line 720 records that no theorem shows the RFC 9380 Appendix E.3 model map has degree 3 or preserves group structure."
+    },
+    {
+      "reference": "https://www.rfc-editor.org/rfc/rfc9380#appendix-E.3",
+      "relationship": "Defines the 13 coefficients of the 3-isogeny from E' to the BLS12-381 G2 twist E."
+    }
+  ],
+  "research_direction": "Algebraic verification of the RFC 9380 BLS12-381 G2 3-isogeny model.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/e01e59681bcd8bafc31f57d379922995829e2a2c/EthLib/Cryptography/Proofs/Models/Rfc9380Iso.lean",
+        "title": "Rfc9380Iso.lean",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Defines the RFC 9380 Appendix E.3 3-isogeny model and its polynomial identities.",
+        "priority_evidence": "Pinned EthLib commit e01e5968 in pq-evm-blueprints Policy v7."
+      },
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/e01e5968/SOUNDNESS.md",
+        "title": "SOUNDNESS.md",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Documents the open degree-3 and homomorphism verification gap at line 720.",
+        "priority_evidence": "Pinned EthLib commit e01e5968 in pq-evm-blueprints Policy v7."
+      },
+      {
+        "reference": "https://www.rfc-editor.org/rfc/rfc9380#appendix-E.3",
+        "title": "RFC 9380 Appendix E.3",
+        "authors": [
+          "IRTF CFRG"
+        ],
+        "relationship": "Normative definition of the BLS12-381 G2 3-isogeny.",
+        "priority_evidence": "Normative IETF RFC specification referenced by EthLib."
+      }
+    ],
+    "discovery_basis": "Direct audit of SOUNDNESS.md line 720 and Rfc9380Iso.lean line 22."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rfc9380-iso-velu-degree3-kernel-and-translation-invariance.json",
+    "reproduce": "open-agent check research/submissions/rfc9380-iso-velu-degree3-kernel-and-translation-invariance.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x795756554a2D15a8FF4D414160b192462C4453a0",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves order-3 kernel doubling and pole image, kernel-translation invariance, and the exact 3-element x-coordinate fiber for Rfc9380Iso."
+  },
+  "limitations": "Proves kernel-translation invariance and exact 3-to-1 fiber structure over any field containing the kernel root y0; does not instantiate the full additive group homomorphism proof across all pairs P, Q on E'."
+}
